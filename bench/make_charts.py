@@ -142,6 +142,11 @@ def chart_lines(fn, ymax, yfmt, title, sub, models, label_min=None, note=None, e
     ends.sort()
     for i in range(1, len(ends)):
         ends[i][0] = max(ends[i][0], ends[i - 1][0] + 14)
+    over = ends[-1][0] - (Y(0) - 4) if ends else 0  # keep the lowest label above the axis text
+    if over > 0:
+        for i in range(len(ends) - 1, -1, -1):
+            lim = (Y(0) - 4) if i == len(ends) - 1 else ends[i + 1][0] - 14
+            ends[i][0] = min(ends[i][0], lim)
     for yv, n in ends:
         o.append(f'<text x="{X(30)+12}" y="{yv+4}" class="cat">{n}</text>')
     if note:

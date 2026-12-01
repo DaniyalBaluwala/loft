@@ -2,9 +2,11 @@
 
 **Your LLM's chat memory lives on the SSD, not in RAM. RAM stays flat however long the chat gets.**
 
+<p align="center"><img src="docs/infographic.png" width="900" alt="Loft vs stock Ollama: RAM, accuracy and speed on a 16 GB MacBook Air"></p>
+
 On a 16 GB MacBook Air, a 30,000-token chat makes stock Ollama use **+3.2 GB** of extra RAM and
 take **144 s** per answer. Put Loft in front of the same Ollama model (same weights, unquantized)
-and the chat moves to the SSD. Only about **1 MB** of index stays in RAM, answers take **1.8 s**,
+and the chat moves to the SSD. Only about **1.1 MB** of index stays in RAM, answers take **1.8 s**,
 and it gets **81%** of questions right versus **62%**.
 
 Loft works with models you already have. It is a drop-in server for anything that talks to
@@ -35,15 +37,26 @@ hashed before any system was run on them, and nothing was tuned on them. Scores 
 | RAM used while answering, 30k-token chat | 6.5 GB | **4.6 GB** | **4.4 GB** | 4.7 GB |
 | Highest RAM at any point | 10.0 GB | **5.5 GB** | **5.0 GB** | 7.9 GB |
 | Extra RAM over idle, 7k → 16k → 30k chat | +1.2 → +2.1 → +3.2 GB | +1.0 → +0.8 → +1.0 GB | | +0.4 → +0.7 → +0.8 GB |
-| Chat state held in RAM, 30k-token chat | 3.4 GB of KV cache | **1.2 MB** index | **0.9 MB** | |
+| Chat state held in RAM, 30k-token chat | 3.2 GB of KV cache | **1.1 MB** index | **0.9 MB** | |
 | Seconds per answer, 30k-token chat (median) | 144 s | **1.8 s** | **2.1 s** | ~61 s |
 
 ¹ The setup anyone with any Ollama model gets: Loft splits text itself, without the model's tokenizer.
 ² Colibri runs unquantized models on the CPU only, so it's slow here. The run was stopped before the
 last 30k-token chat, so its long-chat score covers 5 of the 6 chats.
 
-Native mode (Loft runs a Hugging Face model itself, with the full KV cache on the SSD) is being
-benchmarked now; its numbers will be added here.
+**Native mode** (`loft serve --hf ...`: Loft runs the Hugging Face model itself with PyTorch, and the full KV cache goes to the SSD):
+
+| | Stock Ollama | Loft native |
+|---|---|---|
+| Long chats, right answers | 62% (30/48) | **81% (39/48)** |
+| Short chats, right answers (same 60 questions) | 88% | 83% |
+| RAM while answering, 30k-token chat | 6.5 GB | **4.3 GB** (+0.2 GB over idle) |
+| Chat state held in RAM, 30k-token chat | 3.2 GB of KV cache | **6.2 MB** (window KV + index) |
+| Seconds per answer, 30k-token chat | 144 s | **1.6 s** |
+| Highest RAM at any point | 10.0 GB | 11.0 GB, while first reading the chat |
+
+Native mode reads each chat once to save its exact KV cache to the SSD. That takes about 6.5 minutes for 30k
+tokens on this laptop, and it causes the peak. Proxy mode never builds that backup, so its peak stays low.
 
 <p align="center"><img src="docs/accuracy.svg" width="720" alt="Right answers"> </p>
 <p align="center"><img src="docs/speed.svg" width="760" alt="Seconds per question"></p>

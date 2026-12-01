@@ -43,6 +43,28 @@
   "peak_gb": 5.4912109375,
   "idle_gb": 3.609161376953125
  },
+ "loft_native": {
+  "name": "Loft native",
+  "short_common": 0.8333333333333334,
+  "long_common": 0.8,
+  "short_all": 0.8333333333333334,
+  "n_short_all": 60,
+  "long_all": 0.8125,
+  "n_long_chats": 6,
+  "extra_ram_gb": [
+   0.54833984375,
+   0.310546875,
+   0.24609375
+  ],
+  "secs": [
+   2.365172447753139,
+   2.286917166748026,
+   1.5973036250070436
+  ],
+  "footprint_longest_gb": 4.2841796875,
+  "peak_gb": 11.0,
+  "idle_gb": 4.0380859375
+ },
  "colibri_tiered": {
   "name": "Loft + Colibri",
   "short_common": 0.7666666666666667,

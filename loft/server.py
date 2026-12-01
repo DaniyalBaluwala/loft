@@ -66,6 +66,12 @@ class App:
                 conv = self.e.decode(ids[:cut])
                 s = self.ensure(conv) if cut else None
                 question = prompt[len(conv):] if cut else prompt
+            if n_pred > 0 and s is not None:
+                qids = self.e.encode(question)
+                head = s.text + self.e.decode(qids[:-64])
+                if len(qids) > 512 and prompt.startswith(head):  # long new part = new conversation: store all but its last 64 tokens
+                    s = self.ensure(head)
+                    question = prompt[len(s.text):]
         info = {"mode": "stored"}
         text = ""
         if n_pred > 0:
