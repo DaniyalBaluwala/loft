@@ -1,0 +1,216 @@
+{
+ "stock": {
+  "idle_gb": 3.326171875,
+  "steps": [
+   {
+    "tokens": 2121,
+    "seconds": 4.3165773329965305,
+    "ram_gb": 3.5517578125,
+    "extra_gb": 0.2255859375,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 4247,
+    "seconds": 4.911904084001435,
+    "ram_gb": 3.7587890625,
+    "extra_gb": 0.4326171875,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 6364,
+    "seconds": 6.28406270800042,
+    "ram_gb": 4.0185546875,
+    "extra_gb": 0.6923828125,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 8485,
+    "seconds": 6.3298199999844655,
+    "ram_gb": 4.2412109375,
+    "extra_gb": 0.9150390625,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 10620,
+    "seconds": 7.038845999981277,
+    "ram_gb": 4.4609375,
+    "extra_gb": 1.134765625,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 12735,
+    "seconds": 9.24753516598139,
+    "ram_gb": 4.7109375,
+    "extra_gb": 1.384765625,
+    "answer": "x * x + 1"
+   },
+   {
+    "tokens": 14866,
+    "seconds": 11.26005383298616,
+    "ram_gb": 4.9306640625,
+    "extra_gb": 1.6044921875,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 16984,
+    "seconds": 15.188644374982687,
+    "ram_gb": 3.3525390625,
+    "extra_gb": 0.0263671875,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 19117,
+    "seconds": 89.93949862499721,
+    "ram_gb": 3.3603515625,
+    "extra_gb": 0.0341796875,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 21236,
+    "seconds": 94.25448633299675,
+    "ram_gb": 4.5712890625,
+    "extra_gb": 1.2451171875,
+    "answer": "x * x + 1"
+   },
+   {
+    "tokens": 23360,
+    "seconds": 114.68349933301215,
+    "ram_gb": 5.830078125,
+    "extra_gb": 2.50390625,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 25487,
+    "seconds": 126.53384408401325,
+    "ram_gb": 6.0439453125,
+    "extra_gb": 2.7177734375,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 27604,
+    "seconds": 133.00495691600372,
+    "ram_gb": 6.263671875,
+    "extra_gb": 2.9375,
+    "answer": "x * 2 + 1"
+   },
+   {
+    "tokens": 29737,
+    "seconds": 154.6789646249963,
+    "ram_gb": 6.4716796875,
+    "extra_gb": 3.1455078125,
+    "answer": "x * x + 1"
+   }
+  ],
+  "question": "n: What is the value of EXAMPLE_LIMIT?\n# Answer: 0\n# Question: Complete the code: def ashnar_hixtor(x): return\n# Answer:",
+  "gold": [
+   "x * x + 10"
+  ]
+ },
+ "loft": {
+  "idle_gb": 3.3544921875,
+  "steps": [
+   {
+    "tokens": 2121,
+    "seconds": 1.768820458004484,
+    "ram_gb": 3.400390625,
+    "extra_gb": 0.0458984375,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 4247,
+    "seconds": 2.000352582981577,
+    "ram_gb": 3.439453125,
+    "extra_gb": 0.0849609375,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 6364,
+    "seconds": 1.8418504169967491,
+    "ram_gb": 3.5078125,
+    "extra_gb": 0.1533203125,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 8485,
+    "seconds": 1.81537329198909,
+    "ram_gb": 3.5224609375,
+    "extra_gb": 0.16796875,
+    "answer": "x"
+   },
+   {
+    "tokens": 10620,
+    "seconds": 1.725819124985719,
+    "ram_gb": 3.6220703125,
+    "extra_gb": 0.267578125,
+    "answer": "x"
+   },
+   {
+    "tokens": 12735,
+    "seconds": 2.0211447500041686,
+    "ram_gb": 3.658203125,
+    "extra_gb": 0.3037109375,
+    "answer": "x * x + 1"
+   },
+   {
+    "tokens": 14866,
+    "seconds": 1.8339718749921303,
+    "ram_gb": 3.712890625,
+    "extra_gb": 0.3583984375,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 16984,
+    "seconds": 1.759913999994751,
+    "ram_gb": 3.7275390625,
+    "extra_gb": 0.373046875,
+    "answer": "(x - 7) * 3"
+   },
+   {
+    "tokens": 19117,
+    "seconds": 1.632340792013565,
+    "ram_gb": 3.7998046875,
+    "extra_gb": 0.4453125,
+    "answer": "(x - 3) * 7"
+   },
+   {
+    "tokens": 21236,
+    "seconds": 1.844949207996251,
+    "ram_gb": 3.8720703125,
+    "extra_gb": 0.517578125,
+    "answer": "x * x + 10"
+   },
+   {
+    "tokens": 23360,
+    "seconds": 1.5555689580214676,
+    "ram_gb": 3.853515625,
+    "extra_gb": 0.4990234375,
+    "answer": "x"
+   },
+   {
+    "tokens": 25487,
+    "seconds": 1.740809334005462,
+    "ram_gb": 3.94140625,
+    "extra_gb": 0.5869140625,
+    "answer": "x"
+   },
+   {
+    "tokens": 27604,
+    "seconds": 1.6673999170016032,
+    "ram_gb": 3.97265625,
+    "extra_gb": 0.6181640625,
+    "answer": "x * 14"
+   },
+   {
+    "tokens": 29737,
+    "seconds": 1.7694790000095963,
+    "ram_gb": 4.0185546875,
+    "extra_gb": 0.6640625,
+    "answer": "x"
+   }
+  ],
+  "question": "n: What is the value of EXAMPLE_LIMIT?\n# Answer: 0\n# Question: Complete the code: def ashnar_hixtor(x): return\n# Answer:",
+  "gold": [
+   "x * x + 10"
+  ]
+ }
+}

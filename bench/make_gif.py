@@ -55,6 +55,11 @@ def frame(k):
         fig.text(0.68, y + 0.12, name, fontsize=12, weight="bold", color=color)
         fig.text(0.68, y + 0.04, f"+{ram:.1f} GB RAM", fontsize=17, weight="bold", color=INK)
         fig.text(0.68, y - 0.02, f"{secs:.1f} s to answer", fontsize=11, color=INK2)
+    reset = next((m for m in range(1, N) if S[m]["extra_gb"] < S[m - 1]["extra_gb"] - 0.5), None)
+    if reset is not None and reset <= i:
+        rx, ry = S[reset]["tokens"] / 1000, S[reset]["extra_gb"]
+        ax.annotate("Ollama reset its cache here\nand re-read the whole chat", xy=(rx, ry), xytext=(rx - 13, ry + 1.6),
+                    fontsize=8.5, color=INK2, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
     card(0.56, "Stock Ollama", BLUE, max(0, ys_s[-1]), S[i]["seconds"])
     card(0.20, "Loft on Ollama", AQUA, max(0, ys_l[-1]), L[i]["seconds"])
 

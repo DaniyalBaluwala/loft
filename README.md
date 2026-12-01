@@ -28,6 +28,13 @@ Measured on an M2 MacBook Air with 16 GB of RAM, using Qwen3-1.7B-Base at full p
 for every system. All systems answered the same sealed test questions. The tests were built and
 hashed before any system was run on them, and nothing was tuned on them. Scores are exact match.
 
+<p align="center"><img src="docs/demo.gif" width="760" alt="Growing chat: stock Ollama RAM climbs, Loft stays low"></p>
+
+*Demo: one chat grows from 2k to 30k tokens. At each step, the same question is asked and RAM and answer time are measured
+(`bench/demo_memory.py`); the animation replays those readings. The dip at ~17k tokens is real: Ollama reset its cache and
+re-read the chat. Note: this demo's single code-completion question from the very start of the chat was one of Loft's weak
+spots. Loft answered it right at 5 of the 14 steps, versus 10 for stock. The accuracy numbers below come from the full 48-question set.*
+
 <p align="center"><img src="docs/ram.svg" width="760" alt="Extra RAM vs chat length"></p>
 
 | | Stock Ollama | **Loft on Ollama** | Loft on Ollama, no tokenizer¹ | Loft + Colibri² |
@@ -62,8 +69,8 @@ tokens on this laptop, and it causes the peak. Proxy mode never builds that back
 <p align="center"><img src="docs/speed.svg" width="760" alt="Seconds per question"></p>
 
 **Reading the numbers honestly**
-- **RAM stops growing; it doesn't go to zero.** Loft's extra RAM is a flat ~1 GB: the model's
-  working buffers for a short prompt, plus Loft's own process. It does not grow with the chat. Stock
+- **RAM stops growing; it doesn't go to zero.** Loft's extra RAM stayed under ~1 GB at every chat length: the
+  model's working buffers for a short prompt, plus Loft's own process (its index grows by ~40 bytes per token). Stock
   Ollama's grows by about 112 KB for every token of chat on this model.
 - **Short chats are 5–6 points worse.** When the whole chat fits easily, reading all of it is best.
   `--passthrough 2048` sends chats up to 2,048 tokens unchanged, so for those Loft is identical to
