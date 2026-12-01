@@ -172,7 +172,7 @@ def main():
         x.add_argument("--compare", action="store_true", help="also ask stock Ollama with the whole text and show both")
     p[0].add_argument("--raw", action="store_true", help="send the question as-is (no 'Question: ... Answer:' wrapper)")
     p[0].add_argument("--max-tokens", type=int, default=64)
-    c.add_argument("--max-tokens", type=int, default=400)
+    c.add_argument("--max-tokens", type=int, default=1024)
     c.add_argument("--temperature", type=float, default=0.0)
 
     s = sub.add_parser("serve", help="run an Ollama-compatible server for apps")

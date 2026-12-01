@@ -36,6 +36,22 @@ class Backend:
             kept.append(lp)
         return text[:cut], top, min([math.exp(x) for x in kept] or [1.0])
 
+    def _stream_until(self, body, stop):
+        """Ollama ignores `stop` in raw mode, so stream and hang up as soon as a stop string appears
+        (closing the connection makes Ollama stop generating): no time wasted on text that is thrown away."""
+        body = dict(body, stream=True)
+        req = urllib.request.Request(self.url + "/api/generate", json.dumps(body).encode(), {"Content-Type": "application/json"})
+        text = ""
+        with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            for line in r:
+                if not line.strip():
+                    continue
+                d = json.loads(line)
+                text += d.get("response", "")
+                if any(x in text for x in stop) or d.get("done"):
+                    break
+        return text, [], []
+
     def _complete(self, prompt, max_tokens, stop, top_logprobs, temperature):
         if self.kind == "ollama":
             body = {"model": self.model, "prompt": prompt, "raw": True, "stream": False, "keep_alive": "30m",
@@ -43,6 +59,8 @@ class Backend:
                                 "num_ctx": self.ctx, **({"stop": stop} if stop else {})}}
             if top_logprobs:
                 body.update(logprobs=True, top_logprobs=min(top_logprobs, 20))
+            if stop and not top_logprobs:
+                return self._stream_until(body, stop)
             r = self._post("/api/generate", body)
             lps = r.get("logprobs") or []
             top = [math.exp(x["logprob"]) for x in (lps[0].get("top_logprobs") or [])] if lps else []

@@ -194,6 +194,8 @@ class ChatUI:
                                          stop=["\nUser:", "\nuser:", "\n\n\n"], temperature=self.a.temperature)
             dt = time.perf_counter() - t
         ans = text.strip() or "…"
+        if ans.count("```") % 2:  # answer hit the length limit inside a code block: close it
+            ans += "\n```"
         self.con.print(Text("◆ ", style=f"bold {AQUA}"), end="")
         self.con.print(Markdown(ans))
         self.status_line(dt, info)
