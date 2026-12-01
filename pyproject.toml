@@ -9,7 +9,7 @@ description = "Tiered chat memory for local LLMs: the chat lives on the SSD, RAM
 readme = "README.md"
 license = {text = "AGPL-3.0-or-later"}
 requires-python = ">=3.10"
-dependencies = ["numpy"]
+dependencies = ["numpy", "rich>=13", "prompt_toolkit>=3"]
 
 [project.optional-dependencies]
 native = ["torch>=2.4", "transformers>=4.56"]
