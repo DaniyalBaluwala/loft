@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loft-llm"
+version = "0.1.0"
+description = "Tiered chat memory for local LLMs: the chat lives on the SSD, RAM stays flat as chats grow"
+readme = "README.md"
+license = {text = "AGPL-3.0-or-later"}
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+native = ["torch>=2.4", "transformers>=4.56"]
+tokenizer = ["transformers>=4.56"]
+
+[project.scripts]
+loft = "loft.cli:main"
+
+[tool.setuptools]
+packages = ["loft"]
+
+[tool.setuptools.package-data]
+loft = ["checker_default.json"]

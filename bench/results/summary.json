@@ -1,0 +1,78 @@
+{
+ "stock": {
+  "name": "Stock Ollama",
+  "short_common": 0.8833333333333333,
+  "long_common": 0.675,
+  "short_all": 0.8366666666666667,
+  "n_short_all": 300,
+  "long_all": 0.625,
+  "n_long_chats": 6,
+  "extra_ram_gb": [
+   1.19873046875,
+   2.125,
+   3.158203125
+  ],
+  "secs": [
+   0.9998423022479983,
+   1.754183937504422,
+   143.93816116651578
+  ],
+  "footprint_longest_gb": 6.4912109375,
+  "peak_gb": 10.0,
+  "idle_gb": 3.3330078125
+ },
+ "loft_ollama": {
+  "name": "Loft on Ollama",
+  "short_common": 0.8666666666666667,
+  "long_common": 0.8,
+  "short_all": 0.78,
+  "n_short_all": 300,
+  "long_all": 0.8125,
+  "n_long_chats": 6,
+  "extra_ram_gb": [
+   0.960174560546875,
+   0.777557373046875,
+   0.953338623046875
+  ],
+  "secs": [
+   1.7279219997508335,
+   1.7769711454966455,
+   1.8149162499903468
+  ],
+  "footprint_longest_gb": 4.5625,
+  "peak_gb": 5.4912109375,
+  "idle_gb": 3.609161376953125
+ },
+ "colibri_tiered": {
+  "name": "Loft + Colibri",
+  "short_common": 0.7666666666666667,
+  "long_common": 0.8,
+  "short_all": 0.7666666666666667,
+  "n_short_all": 60,
+  "long_all": 0.8,
+  "n_long_chats": 5,
+  "extra_ram_gb": [
+   0.4427601024508476,
+   0.7298694774508476,
+   0.7562366649508476
+  ],
+  "secs": [
+   59.70735431252251,
+   74.47428387523541,
+   60.99913539600675
+  ],
+  "footprint_longest_gb": 4.7001953125,
+  "peak_gb": 7.8828125,
+  "idle_gb": 3.9439586475491524
+ },
+ "_sets": {
+  "short_common": 60,
+  "long_common_chats": [
+   "long-0",
+   "long-1",
+   "long-2",
+   "long-3",
+   "long-4"
+  ]
+ }
+}

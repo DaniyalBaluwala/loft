@@ -1,0 +1,4373 @@
+{
+ "short": {
+  "rows": [
+   {
+    "id": "test-facts-0",
+    "task": "facts",
+    "answer": "6243",
+    "gold": [
+     "6243"
+    ],
+    "latency_s": 2.207434167008614,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-1",
+    "task": "facts",
+    "answer": "Kelsav",
+    "gold": [
+     "Kelsav"
+    ],
+    "latency_s": 2.289587249979377,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-2",
+    "task": "facts",
+    "answer": "Galjor",
+    "gold": [
+     "Galjor"
+    ],
+    "latency_s": 1.769551416975446,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-3",
+    "task": "facts",
+    "answer": "5994",
+    "gold": [
+     "5994"
+    ],
+    "latency_s": 1.3665112500020768,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-4",
+    "task": "facts",
+    "answer": "2866",
+    "gold": [
+     "2866"
+    ],
+    "latency_s": 1.68762300000526,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-5",
+    "task": "facts",
+    "answer": "Yortor Kelmav",
+    "gold": [
+     "Yortor Kelmav"
+    ],
+    "latency_s": 2.471563500002958,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-6",
+    "task": "facts",
+    "answer": "8492",
+    "gold": [
+     "8492"
+    ],
+    "latency_s": 1.7221938750008121,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-7",
+    "task": "facts",
+    "answer": "Pepil Rosoth",
+    "gold": [
+     "Pepil Rosoth"
+    ],
+    "latency_s": 2.282217582978774,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-8",
+    "task": "facts",
+    "answer": "1031",
+    "gold": [
+     "1031"
+    ],
+    "latency_s": 2.0555421669851057,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-9",
+    "task": "facts",
+    "answer": "9076",
+    "gold": [
+     "9076"
+    ],
+    "latency_s": 2.074358374986332,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-10",
+    "task": "facts",
+    "answer": "Pilmor",
+    "gold": [
+     "Pilmor"
+    ],
+    "latency_s": 1.9029356250248384,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-11",
+    "task": "facts",
+    "answer": "1998",
+    "gold": [
+     "1998"
+    ],
+    "latency_s": 1.3100453749939334,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-12",
+    "task": "facts",
+    "answer": "Belmi Tamsel",
+    "gold": [
+     "Belmi Tamsel"
+    ],
+    "latency_s": 2.1922435000014957,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-13",
+    "task": "facts",
+    "answer": "9932",
+    "gold": [
+     "9932"
+    ],
+    "latency_s": 2.764344709023135,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-14",
+    "task": "facts",
+    "answer": "3148",
+    "gold": [
+     "3148"
+    ],
+    "latency_s": 3.2848651249951217,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-15",
+    "task": "facts",
+    "answer": "Morkro",
+    "gold": [
+     "Morkro"
+    ],
+    "latency_s": 2.6182697909825947,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-16",
+    "task": "facts",
+    "answer": "6656",
+    "gold": [
+     "6656"
+    ],
+    "latency_s": 1.9113949580059852,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-17",
+    "task": "facts",
+    "answer": "Jornex Galtin",
+    "gold": [
+     "Jornex Galtin"
+    ],
+    "latency_s": 5.086450332979439,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-18",
+    "task": "facts",
+    "answer": "Ixul",
+    "gold": [
+     "Ixul"
+    ],
+    "latency_s": 6.168619875010336,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-19",
+    "task": "facts",
+    "answer": "Rinyor",
+    "gold": [
+     "Rinyor"
+    ],
+    "latency_s": 4.3182154999813065,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-20",
+    "task": "facts",
+    "answer": "Mikel Zenhix",
+    "gold": [
+     "Mikel Zenhix"
+    ],
+    "latency_s": 4.327063750009984,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-21",
+    "task": "facts",
+    "answer": "Dundor Rosash",
+    "gold": [
+     "Dundor Rosash"
+    ],
+    "latency_s": 3.924247375020059,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-22",
+    "task": "facts",
+    "answer": "4552",
+    "gold": [
+     "4552"
+    ],
+    "latency_s": 2.2649520419945475,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-23",
+    "task": "facts",
+    "answer": "9697",
+    "gold": [
+     "9697"
+    ],
+    "latency_s": 3.180997333023697,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-24",
+    "task": "facts",
+    "answer": "5486",
+    "gold": [
+     "5486"
+    ],
+    "latency_s": 4.722643250017427,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-25",
+    "task": "facts",
+    "answer": "2654",
+    "gold": [
+     "2654"
+    ],
+    "latency_s": 3.1130962499883026,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-26",
+    "task": "facts",
+    "answer": "7541",
+    "gold": [
+     "7541"
+    ],
+    "latency_s": 2.413074667012552,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-27",
+    "task": "facts",
+    "answer": "5469",
+    "gold": [
+     "5469"
+    ],
+    "latency_s": 2.801142375014024,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-28",
+    "task": "facts",
+    "answer": "8037",
+    "gold": [
+     "8037"
+    ],
+    "latency_s": 3.6575449170195498,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-29",
+    "task": "facts",
+    "answer": "Devix Wenzim",
+    "gold": [
+     "Devix Wenzim"
+    ],
+    "latency_s": 2.7384960839990526,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-30",
+    "task": "facts",
+    "answer": "5466",
+    "gold": [
+     "5466"
+    ],
+    "latency_s": 2.9560987500008196,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-31",
+    "task": "facts",
+    "answer": "6326",
+    "gold": [
+     "6326"
+    ],
+    "latency_s": 3.1358609159942716,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-32",
+    "task": "facts",
+    "answer": "Nexqua Morxi",
+    "gold": [
+     "Nexqua Morxi"
+    ],
+    "latency_s": 1.5873970000247937,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-33",
+    "task": "facts",
+    "answer": "3113",
+    "gold": [
+     "3113"
+    ],
+    "latency_s": 3.3252028329879977,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-34",
+    "task": "facts",
+    "answer": "4550",
+    "gold": [
+     "4550"
+    ],
+    "latency_s": 2.307066916982876,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-35",
+    "task": "facts",
+    "answer": "5140",
+    "gold": [
+     "5140"
+    ],
+    "latency_s": 2.6050349170109257,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-36",
+    "task": "facts",
+    "answer": "Dortam",
+    "gold": [
+     "Dortam"
+    ],
+    "latency_s": 3.090383708011359,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-37",
+    "task": "facts",
+    "answer": "8340",
+    "gold": [
+     "8340"
+    ],
+    "latency_s": 3.073855041002389,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-38",
+    "task": "facts",
+    "answer": "9130",
+    "gold": [
+     "9130"
+    ],
+    "latency_s": 2.6562839999969583,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-39",
+    "task": "facts",
+    "answer": "9986",
+    "gold": [
+     "9986"
+    ],
+    "latency_s": 3.7576230420090724,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-40",
+    "task": "facts",
+    "answer": "6124",
+    "gold": [
+     "6124"
+    ],
+    "latency_s": 2.586166458990192,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-41",
+    "task": "facts",
+    "answer": "5161",
+    "gold": [
+     "5161"
+    ],
+    "latency_s": 3.0231501669913996,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-42",
+    "task": "facts",
+    "answer": "3246",
+    "gold": [
+     "3246"
+    ],
+    "latency_s": 2.4285123749868944,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-43",
+    "task": "facts",
+    "answer": "8890",
+    "gold": [
+     "8890"
+    ],
+    "latency_s": 1.9236189580115024,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-44",
+    "task": "facts",
+    "answer": "6951",
+    "gold": [
+     "6951"
+    ],
+    "latency_s": 2.2489622499851976,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-45",
+    "task": "facts",
+    "answer": "Lintin Rosvor",
+    "gold": [
+     "Lintin Rosvor"
+    ],
+    "latency_s": 2.1086656670086086,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-46",
+    "task": "facts",
+    "answer": "7967",
+    "gold": [
+     "7967"
+    ],
+    "latency_s": 1.8900173330039252,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-47",
+    "task": "facts",
+    "answer": "Piltor Pragru",
+    "gold": [
+     "Piltor Pragru"
+    ],
+    "latency_s": 3.405422333016759,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-48",
+    "task": "facts",
+    "answer": "Krosutbro",
+    "gold": [
+     "Krosutbro"
+    ],
+    "latency_s": 2.746169124991866,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-49",
+    "task": "facts",
+    "answer": "2678",
+    "gold": [
+     "2678"
+    ],
+    "latency_s": 3.201618040999165,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-50",
+    "task": "facts",
+    "answer": "9579",
+    "gold": [
+     "9579"
+    ],
+    "latency_s": 2.0421640840067994,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-51",
+    "task": "facts",
+    "answer": "2049",
+    "gold": [
+     "2049"
+    ],
+    "latency_s": 2.2163600829953793,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-52",
+    "task": "facts",
+    "answer": "Prawen Hixsha",
+    "gold": [
+     "Prawen Hixsha"
+    ],
+    "latency_s": 2.0970650000090245,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-53",
+    "task": "facts",
+    "answer": "7316",
+    "gold": [
+     "7316"
+    ],
+    "latency_s": 1.4764051669917535,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-54",
+    "task": "facts",
+    "answer": "3399",
+    "gold": [
+     "3399"
+    ],
+    "latency_s": 1.8254861249879468,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-55",
+    "task": "facts",
+    "answer": "5255",
+    "gold": [
+     "5255"
+    ],
+    "latency_s": 1.6753295410017017,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-56",
+    "task": "facts",
+    "answer": "Uldor Pefal",
+    "gold": [
+     "Uldor Pefal"
+    ],
+    "latency_s": 2.773949583002832,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-57",
+    "task": "facts",
+    "answer": "2227",
+    "gold": [
+     "2227"
+    ],
+    "latency_s": 3.6957815829955507,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-58",
+    "task": "facts",
+    "answer": "2211",
+    "gold": [
+     "2211"
+    ],
+    "latency_s": 2.6551785829942673,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-59",
+    "task": "facts",
+    "answer": "5221",
+    "gold": [
+     "5221"
+    ],
+    "latency_s": 1.6676958329917397,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-60",
+    "task": "facts",
+    "answer": "Devash",
+    "gold": [
+     "Devash"
+    ],
+    "latency_s": 2.528707791992929,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-61",
+    "task": "facts",
+    "answer": "Ashsut Vorbri",
+    "gold": [
+     "Ashsut Vorbri"
+    ],
+    "latency_s": 2.355536832998041,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-62",
+    "task": "facts",
+    "answer": "6269",
+    "gold": [
+     "6269"
+    ],
+    "latency_s": 2.374079166998854,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-63",
+    "task": "facts",
+    "answer": "7604",
+    "gold": [
+     "7604"
+    ],
+    "latency_s": 3.01631379200262,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-64",
+    "task": "facts",
+    "answer": "7080",
+    "gold": [
+     "7080"
+    ],
+    "latency_s": 2.757441583991749,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-65",
+    "task": "facts",
+    "answer": "Dravor",
+    "gold": [
+     "Dravor"
+    ],
+    "latency_s": 2.854476167005487,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-66",
+    "task": "facts",
+    "answer": "3623",
+    "gold": [
+     "3623"
+    ],
+    "latency_s": 2.660919665999245,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-67",
+    "task": "facts",
+    "answer": "7320",
+    "gold": [
+     "7320"
+    ],
+    "latency_s": 2.8587707499973476,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-68",
+    "task": "facts",
+    "answer": "Othsav",
+    "gold": [
+     "Othsav"
+    ],
+    "latency_s": 2.6558149580087047,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-69",
+    "task": "facts",
+    "answer": "Radun Quilpex",
+    "gold": [
+     "Radun Quilpex"
+    ],
+    "latency_s": 2.2054728329821955,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-70",
+    "task": "facts",
+    "answer": "1744",
+    "gold": [
+     "1744"
+    ],
+    "latency_s": 3.287492416013265,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-71",
+    "task": "facts",
+    "answer": "3011",
+    "gold": [
+     "3011"
+    ],
+    "latency_s": 3.184790375002194,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-72",
+    "task": "facts",
+    "answer": "1823",
+    "gold": [
+     "1823"
+    ],
+    "latency_s": 2.0643467500049155,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-73",
+    "task": "facts",
+    "answer": "Quatinpex",
+    "gold": [
+     "Quatinpex"
+    ],
+    "latency_s": 3.2083117089932784,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-74",
+    "task": "facts",
+    "answer": "Morfaldor",
+    "gold": [
+     "Morfaldor"
+    ],
+    "latency_s": 2.5696936669992283,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-75",
+    "task": "facts",
+    "answer": "6449",
+    "gold": [
+     "6449"
+    ],
+    "latency_s": 2.921361334010726,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-76",
+    "task": "facts",
+    "answer": "6278",
+    "gold": [
+     "6278"
+    ],
+    "latency_s": 3.8869351250177715,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-77",
+    "task": "facts",
+    "answer": "7185",
+    "gold": [
+     "7185"
+    ],
+    "latency_s": 3.503075082990108,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-78",
+    "task": "facts",
+    "answer": "Caldun",
+    "gold": [
+     "Caldun"
+    ],
+    "latency_s": 2.8958118750015274,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-79",
+    "task": "facts",
+    "answer": "Mavdev Selpex",
+    "gold": [
+     "Mavdev Selpex"
+    ],
+    "latency_s": 1.6481055839976761,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-80",
+    "task": "facts",
+    "answer": "Wixra Sello",
+    "gold": [
+     "Wixra Sello"
+    ],
+    "latency_s": 1.512570124992635,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-81",
+    "task": "facts",
+    "answer": "Vexhix Caloth",
+    "gold": [
+     "Vexhix Caloth"
+    ],
+    "latency_s": 2.5199497909925412,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-82",
+    "task": "facts",
+    "answer": "8131",
+    "gold": [
+     "8131"
+    ],
+    "latency_s": 2.5279874589759856,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-83",
+    "task": "facts",
+    "answer": "3706",
+    "gold": [
+     "3706"
+    ],
+    "latency_s": 3.275661499996204,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-84",
+    "task": "facts",
+    "answer": "Wixashel",
+    "gold": [
+     "Wixashel"
+    ],
+    "latency_s": 1.8195508329954464,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-85",
+    "task": "facts",
+    "answer": "Sutmav Hixjor",
+    "gold": [
+     "Sutmav Hixjor"
+    ],
+    "latency_s": 3.7686259589972906,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-86",
+    "task": "facts",
+    "answer": "Devka",
+    "gold": [
+     "Devka"
+    ],
+    "latency_s": 5.2146526249998715,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-87",
+    "task": "facts",
+    "answer": "Narsav",
+    "gold": [
+     "Narsav"
+    ],
+    "latency_s": 3.3110630410083104,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-88",
+    "task": "facts",
+    "answer": "1225",
+    "gold": [
+     "1225"
+    ],
+    "latency_s": 3.4242742079950403,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-89",
+    "task": "facts",
+    "answer": "9113",
+    "gold": [
+     "9113"
+    ],
+    "latency_s": 3.7526025410043076,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-90",
+    "task": "facts",
+    "answer": "Zenwenpil",
+    "gold": [
+     "Zenwenpil"
+    ],
+    "latency_s": 1.6487894160090946,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-91",
+    "task": "facts",
+    "answer": "Uvdevnol",
+    "gold": [
+     "Uvdevnol"
+    ],
+    "latency_s": 3.3273249579942785,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-92",
+    "task": "facts",
+    "answer": "Savtam Venash",
+    "gold": [
+     "Savtam Venash"
+    ],
+    "latency_s": 4.013505500013707,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-93",
+    "task": "facts",
+    "answer": "Wixkro Calyor",
+    "gold": [
+     "Wixkro Calyor"
+    ],
+    "latency_s": 3.6680827499949373,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-94",
+    "task": "facts",
+    "answer": "3383",
+    "gold": [
+     "3383"
+    ],
+    "latency_s": 3.248266540991608,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-95",
+    "task": "facts",
+    "answer": "Pilnol Nardra",
+    "gold": [
+     "Pilnol Nardra"
+    ],
+    "latency_s": 1.6403861670114566,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-96",
+    "task": "facts",
+    "answer": "3324",
+    "gold": [
+     "3324"
+    ],
+    "latency_s": 3.042202125012409,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-97",
+    "task": "facts",
+    "answer": "Tobel",
+    "gold": [
+     "Tobel"
+    ],
+    "latency_s": 2.938917749997927,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-98",
+    "task": "facts",
+    "answer": "9044",
+    "gold": [
+     "9044"
+    ],
+    "latency_s": 3.031486624997342,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-facts-99",
+    "task": "facts",
+    "answer": "6927",
+    "gold": [
+     "6927"
+    ],
+    "latency_s": 1.9528806669986807,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-0",
+    "task": "code",
+    "answer": "405",
+    "gold": [
+     "405"
+    ],
+    "latency_s": 1.8194504590064753,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-1",
+    "task": "code",
+    "answer": "11",
+    "gold": [
+     "47"
+    ],
+    "latency_s": 3.084551708016079,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-2",
+    "task": "code",
+    "answer": "485",
+    "gold": [
+     "485"
+    ],
+    "latency_s": 3.3486442079884,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-3",
+    "task": "code",
+    "answer": "49",
+    "gold": [
+     "49"
+    ],
+    "latency_s": 2.60116449999623,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-4",
+    "task": "code",
+    "answer": "17",
+    "gold": [
+     "-7"
+    ],
+    "latency_s": 1.471564124978613,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-5",
+    "task": "code",
+    "answer": "392",
+    "gold": [
+     "392"
+    ],
+    "latency_s": 1.6429825829982292,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-6",
+    "task": "code",
+    "answer": "(x - 13) * 5",
+    "gold": [
+     "(x - 13) * 5"
+    ],
+    "latency_s": 3.766327041987097,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-7",
+    "task": "code",
+    "answer": "x * 8 + 12",
+    "gold": [
+     "x * 8 + 12"
+    ],
+    "latency_s": 3.1597877090098336,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-8",
+    "task": "code",
+    "answer": "18",
+    "gold": [
+     "18"
+    ],
+    "latency_s": 2.5286797920125537,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-9",
+    "task": "code",
+    "answer": "x + 3 * 11",
+    "gold": [
+     "x + 3 * 11"
+    ],
+    "latency_s": 2.356734833010705,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-10",
+    "task": "code",
+    "answer": "170",
+    "gold": [
+     "170"
+    ],
+    "latency_s": 1.5908281670126598,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-11",
+    "task": "code",
+    "answer": "11",
+    "gold": [
+     "-6"
+    ],
+    "latency_s": 2.4244837090082,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-12",
+    "task": "code",
+    "answer": "518",
+    "gold": [
+     "518"
+    ],
+    "latency_s": 2.6224603339796886,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-13",
+    "task": "code",
+    "answer": "17",
+    "gold": [
+     "17"
+    ],
+    "latency_s": 2.106715792004252,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-14",
+    "task": "code",
+    "answer": "x * 8 + 17",
+    "gold": [
+     "x * 8 + 17"
+    ],
+    "latency_s": 2.425946625007782,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-15",
+    "task": "code",
+    "answer": "585",
+    "gold": [
+     "585"
+    ],
+    "latency_s": 3.9480364590126555,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-16",
+    "task": "code",
+    "answer": "(x - 4) * 7",
+    "gold": [
+     "(x - 4) * 7"
+    ],
+    "latency_s": 3.986817917000735,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-17",
+    "task": "code",
+    "answer": "20",
+    "gold": [
+     "10"
+    ],
+    "latency_s": 2.4524137080006767,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-18",
+    "task": "code",
+    "answer": "60",
+    "gold": [
+     "60"
+    ],
+    "latency_s": 2.8577721250185277,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-19",
+    "task": "code",
+    "answer": "780",
+    "gold": [
+     "780"
+    ],
+    "latency_s": 3.1655040410114452,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-20",
+    "task": "code",
+    "answer": "872",
+    "gold": [
+     "872"
+    ],
+    "latency_s": 2.2713810830027796,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-21",
+    "task": "code",
+    "answer": "(x - 11) * 3",
+    "gold": [
+     "x * x + 12"
+    ],
+    "latency_s": 3.3056597499817144,
+    "em": 0.0,
+    "f1": 0.3333333333333333
+   },
+   {
+    "id": "test-code-22",
+    "task": "code",
+    "answer": "32",
+    "gold": [
+     "10"
+    ],
+    "latency_s": 1.79789937500027,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-23",
+    "task": "code",
+    "answer": "312",
+    "gold": [
+     "312"
+    ],
+    "latency_s": 2.828736208000919,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-24",
+    "task": "code",
+    "answer": "1",
+    "gold": [
+     "-9"
+    ],
+    "latency_s": 2.1832960000028834,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-25",
+    "task": "code",
+    "answer": "x * x + 15",
+    "gold": [
+     "x * x + 15"
+    ],
+    "latency_s": 2.85715079199872,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-26",
+    "task": "code",
+    "answer": "29",
+    "gold": [
+     "63"
+    ],
+    "latency_s": 1.8065706669876818,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-27",
+    "task": "code",
+    "answer": "629",
+    "gold": [
+     "629"
+    ],
+    "latency_s": 2.348440792004112,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-28",
+    "task": "code",
+    "answer": "23",
+    "gold": [
+     "23"
+    ],
+    "latency_s": 2.012839167000493,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-29",
+    "task": "code",
+    "answer": "11",
+    "gold": [
+     "47"
+    ],
+    "latency_s": 2.181215541000711,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-30",
+    "task": "code",
+    "answer": "x * 8 + 20",
+    "gold": [
+     "x * 8 + 20"
+    ],
+    "latency_s": 2.15640941701713,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-31",
+    "task": "code",
+    "answer": "26",
+    "gold": [
+     "24"
+    ],
+    "latency_s": 2.8518431249831337,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-32",
+    "task": "code",
+    "answer": "53",
+    "gold": [
+     "55"
+    ],
+    "latency_s": 2.230808958003763,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-33",
+    "task": "code",
+    "answer": "x * 2 + 11",
+    "gold": [
+     "x * 2 + 11"
+    ],
+    "latency_s": 2.994774500024505,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-34",
+    "task": "code",
+    "answer": "11",
+    "gold": [
+     "-48"
+    ],
+    "latency_s": 4.527767249994213,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-35",
+    "task": "code",
+    "answer": "426",
+    "gold": [
+     "426"
+    ],
+    "latency_s": 2.4962189590150956,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-36",
+    "task": "code",
+    "answer": "(x - 17) * 5",
+    "gold": [
+     "(x - 17) * 5"
+    ],
+    "latency_s": 2.5397519999824,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-37",
+    "task": "code",
+    "answer": "484",
+    "gold": [
+     "484"
+    ],
+    "latency_s": 2.886319166980684,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-38",
+    "task": "code",
+    "answer": "(x - 4) * 8",
+    "gold": [
+     "(x - 4) * 8"
+    ],
+    "latency_s": 2.6152105419896543,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-39",
+    "task": "code",
+    "answer": "24",
+    "gold": [
+     "13"
+    ],
+    "latency_s": 2.3110339590057265,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-40",
+    "task": "code",
+    "answer": "17",
+    "gold": [
+     "121"
+    ],
+    "latency_s": 2.949855208018562,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-41",
+    "task": "code",
+    "answer": "x + 3 * 16",
+    "gold": [
+     "x + 3 * 16"
+    ],
+    "latency_s": 3.406090208009118,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-42",
+    "task": "code",
+    "answer": "50",
+    "gold": [
+     "55"
+    ],
+    "latency_s": 1.8310154170030728,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-43",
+    "task": "code",
+    "answer": "27",
+    "gold": [
+     "-3"
+    ],
+    "latency_s": 2.3466294999816455,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-44",
+    "task": "code",
+    "answer": "121",
+    "gold": [
+     "121"
+    ],
+    "latency_s": 3.386868333996972,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-45",
+    "task": "code",
+    "answer": "133",
+    "gold": [
+     "89"
+    ],
+    "latency_s": 2.4095371249713935,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-46",
+    "task": "code",
+    "answer": "(x - 19) * 7",
+    "gold": [
+     "(x - 19) * 7"
+    ],
+    "latency_s": 2.5893198330013547,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-47",
+    "task": "code",
+    "answer": "x * 9 + 16",
+    "gold": [
+     "x * 9 + 16"
+    ],
+    "latency_s": 1.6446061659953557,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-48",
+    "task": "code",
+    "answer": "x * x + 20",
+    "gold": [
+     "x * x + 20"
+    ],
+    "latency_s": 3.0509125420066994,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-49",
+    "task": "code",
+    "answer": "x * x + 17",
+    "gold": [
+     "x * x + 17"
+    ],
+    "latency_s": 1.6444942499801982,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-50",
+    "task": "code",
+    "answer": "311",
+    "gold": [
+     "311"
+    ],
+    "latency_s": 3.2757862500147894,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-51",
+    "task": "code",
+    "answer": "649",
+    "gold": [
+     "649"
+    ],
+    "latency_s": 1.7855117080034688,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-52",
+    "task": "code",
+    "answer": "22",
+    "gold": [
+     "39"
+    ],
+    "latency_s": 2.4721968329977244,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-53",
+    "task": "code",
+    "answer": "(x - 6) * 9",
+    "gold": [
+     "(x - 6) * 9"
+    ],
+    "latency_s": 2.989184792008018,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-54",
+    "task": "code",
+    "answer": "(x - 11) * 6",
+    "gold": [
+     "(x - 11) * 6"
+    ],
+    "latency_s": 3.082195082999533,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-55",
+    "task": "code",
+    "answer": "x * 5 + 20",
+    "gold": [
+     "x * 5 + 20"
+    ],
+    "latency_s": 3.0195017080113757,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-56",
+    "task": "code",
+    "answer": "x + 7 * 17",
+    "gold": [
+     "x + 7 * 17"
+    ],
+    "latency_s": 1.8738505829824135,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-57",
+    "task": "code",
+    "answer": "x * x + 19",
+    "gold": [
+     "x * x + 19"
+    ],
+    "latency_s": 2.370088208001107,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-58",
+    "task": "code",
+    "answer": "17",
+    "gold": [
+     "17"
+    ],
+    "latency_s": 1.6007550839858595,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-59",
+    "task": "code",
+    "answer": "716",
+    "gold": [
+     "716"
+    ],
+    "latency_s": 1.7837773749779444,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-60",
+    "task": "code",
+    "answer": "43",
+    "gold": [
+     "55"
+    ],
+    "latency_s": 3.1639145420049317,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-61",
+    "task": "code",
+    "answer": "x * x + 20",
+    "gold": [
+     "x * x + 20"
+    ],
+    "latency_s": 3.308155834005447,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-62",
+    "task": "code",
+    "answer": "16",
+    "gold": [
+     "9"
+    ],
+    "latency_s": 3.6228174999996554,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-63",
+    "task": "code",
+    "answer": "10",
+    "gold": [
+     "39"
+    ],
+    "latency_s": 3.309564583003521,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-64",
+    "task": "code",
+    "answer": "895",
+    "gold": [
+     "895"
+    ],
+    "latency_s": 3.869287584006088,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-65",
+    "task": "code",
+    "answer": "10",
+    "gold": [
+     "10"
+    ],
+    "latency_s": 1.9815719579928555,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-66",
+    "task": "code",
+    "answer": "x * 3 + 7",
+    "gold": [
+     "x * 3 + 7"
+    ],
+    "latency_s": 4.285059415997239,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-67",
+    "task": "code",
+    "answer": "869",
+    "gold": [
+     "869"
+    ],
+    "latency_s": 1.6686859999899752,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-68",
+    "task": "code",
+    "answer": "x * 7 + 19",
+    "gold": [
+     "x * 7 + 19"
+    ],
+    "latency_s": 2.4161567499977536,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-69",
+    "task": "code",
+    "answer": "103",
+    "gold": [
+     "67"
+    ],
+    "latency_s": 3.601239125011489,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-70",
+    "task": "code",
+    "answer": "10",
+    "gold": [
+     "-30"
+    ],
+    "latency_s": 2.249513000017032,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-71",
+    "task": "code",
+    "answer": "87",
+    "gold": [
+     "87"
+    ],
+    "latency_s": 3.020177833008347,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-72",
+    "task": "code",
+    "answer": "x * x + 17",
+    "gold": [
+     "x * x + 17"
+    ],
+    "latency_s": 2.037436707993038,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-73",
+    "task": "code",
+    "answer": "x * x + 14",
+    "gold": [
+     "x * x + 14"
+    ],
+    "latency_s": 2.1597372079850174,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-74",
+    "task": "code",
+    "answer": "12",
+    "gold": [
+     "68"
+    ],
+    "latency_s": 5.227330290974351,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-75",
+    "task": "code",
+    "answer": "486",
+    "gold": [
+     "486"
+    ],
+    "latency_s": 3.5089152090076823,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-76",
+    "task": "code",
+    "answer": "933",
+    "gold": [
+     "933"
+    ],
+    "latency_s": 2.165081208018819,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-77",
+    "task": "code",
+    "answer": "x * x + 14",
+    "gold": [
+     "x * x + 14"
+    ],
+    "latency_s": 2.728432250005426,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-78",
+    "task": "code",
+    "answer": "x * 3 + 19",
+    "gold": [
+     "x * 3 + 19"
+    ],
+    "latency_s": 3.265980500000296,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-79",
+    "task": "code",
+    "answer": "23",
+    "gold": [
+     "61"
+    ],
+    "latency_s": 3.090303375007352,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-80",
+    "task": "code",
+    "answer": "x + 7 * 10",
+    "gold": [
+     "x + 7 * 10"
+    ],
+    "latency_s": 2.4832429999951273,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-81",
+    "task": "code",
+    "answer": "20",
+    "gold": [
+     "29"
+    ],
+    "latency_s": 3.106433624983765,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-82",
+    "task": "code",
+    "answer": "(x - 19) * 5",
+    "gold": [
+     "(x - 19) * 5"
+    ],
+    "latency_s": 2.0790158750023693,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-83",
+    "task": "code",
+    "answer": "(x - 19) * 3",
+    "gold": [
+     "(x - 19) * 3"
+    ],
+    "latency_s": 2.719506708002882,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-84",
+    "task": "code",
+    "answer": "x * x + 4",
+    "gold": [
+     "x * x + 4"
+    ],
+    "latency_s": 3.047661667020293,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-85",
+    "task": "code",
+    "answer": "10",
+    "gold": [
+     "80"
+    ],
+    "latency_s": 2.9899514589924365,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-86",
+    "task": "code",
+    "answer": "126",
+    "gold": [
+     "93"
+    ],
+    "latency_s": 2.053369417000795,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-87",
+    "task": "code",
+    "answer": "1",
+    "gold": [
+     "-25"
+    ],
+    "latency_s": 2.540924000000814,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-88",
+    "task": "code",
+    "answer": "228",
+    "gold": [
+     "228"
+    ],
+    "latency_s": 2.2162984590104315,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-89",
+    "task": "code",
+    "answer": "(x - 7) * 2",
+    "gold": [
+     "(x - 7) * 2"
+    ],
+    "latency_s": 2.2343335000041407,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-90",
+    "task": "code",
+    "answer": "(x - 7) * 3",
+    "gold": [
+     "(x - 7) * 3"
+    ],
+    "latency_s": 3.2439213329926133,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-91",
+    "task": "code",
+    "answer": "x * 6 + 8",
+    "gold": [
+     "x * 6 + 8"
+    ],
+    "latency_s": 3.02326879199245,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-92",
+    "task": "code",
+    "answer": "16",
+    "gold": [
+     "49"
+    ],
+    "latency_s": 2.12374816701049,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-93",
+    "task": "code",
+    "answer": "x + 4 * 6",
+    "gold": [
+     "x + 4 * 6"
+    ],
+    "latency_s": 3.8171760420082137,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-94",
+    "task": "code",
+    "answer": "632",
+    "gold": [
+     "632"
+    ],
+    "latency_s": 3.776917749986751,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-95",
+    "task": "code",
+    "answer": "27",
+    "gold": [
+     "15"
+    ],
+    "latency_s": 3.051933957991423,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-code-96",
+    "task": "code",
+    "answer": "x * 4 + 15",
+    "gold": [
+     "x * 4 + 15"
+    ],
+    "latency_s": 2.959922290989198,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-97",
+    "task": "code",
+    "answer": "x + 6 * 14",
+    "gold": [
+     "x + 6 * 14"
+    ],
+    "latency_s": 2.3157349579851143,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-98",
+    "task": "code",
+    "answer": "100",
+    "gold": [
+     "100"
+    ],
+    "latency_s": 2.450019458978204,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-code-99",
+    "task": "code",
+    "answer": "904",
+    "gold": [
+     "904"
+    ],
+    "latency_s": 3.1125016669975594,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-0",
+    "task": "squad",
+    "answer": "evidence of impact process effects",
+    "gold": [
+     "impact process effects",
+     "micrometeoroid impact craters",
+     "high pressure shock waves",
+     "subjected to high pressure shock waves",
+     "evidence of impact process effects"
+    ],
+    "latency_s": 3.800983666005777,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-1",
+    "task": "squad",
+    "answer": "a growing cause of concern",
+    "gold": [
+     "concern",
+     "A growing cause of concern",
+     "concern"
+    ],
+    "latency_s": 1.6234468329930678,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-2",
+    "task": "squad",
+    "answer": "commune",
+    "gold": [
+     "a commune",
+     "commune",
+     "commune"
+    ],
+    "latency_s": 3.8999177090008743,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-3",
+    "task": "squad",
+    "answer": "cilia",
+    "gold": [
+     "cilia",
+     "cilia",
+     "cilia"
+    ],
+    "latency_s": 1.707185584004037,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-4",
+    "task": "squad",
+    "answer": "the city council",
+    "gold": [
+     "city council",
+     "the city council",
+     "city council"
+    ],
+    "latency_s": 2.597027457988588,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-5",
+    "task": "squad",
+    "answer": "high temperature and pressure physical experiments",
+    "gold": [
+     "pressure physical experiments",
+     "fluid inclusion data",
+     "fluid inclusion data"
+    ],
+    "latency_s": 2.8658202499791514,
+    "em": 0.0,
+    "f1": 0.6666666666666666
+   },
+   {
+    "id": "test-squad-6",
+    "task": "squad",
+    "answer": "June and September",
+    "gold": [
+     "between June and September",
+     "June and September",
+     "between June and September"
+    ],
+    "latency_s": 1.9152238749957178,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-7",
+    "task": "squad",
+    "answer": "711,988",
+    "gold": [
+     "711,988",
+     "711,988",
+     "711,988"
+    ],
+    "latency_s": 1.9181245829968248,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-8",
+    "task": "squad",
+    "answer": "2011",
+    "gold": [
+     "2011",
+     "2011",
+     "2011"
+    ],
+    "latency_s": 1.7259854169969913,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-9",
+    "task": "squad",
+    "answer": "$40,000",
+    "gold": [
+     "$40,000",
+     "$40,000",
+     "$40,000"
+    ],
+    "latency_s": 1.9609112910111435,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-10",
+    "task": "squad",
+    "answer": "because of their disastrous financial situation",
+    "gold": [
+     "disastrous financial situation",
+     "their disastrous financial situation",
+     "disastrous financial situation."
+    ],
+    "latency_s": 1.8005777910002507,
+    "em": 0.0,
+    "f1": 0.8
+   },
+   {
+    "id": "test-squad-11",
+    "task": "squad",
+    "answer": "1960",
+    "gold": [
+     "1960",
+     "1960",
+     "1960",
+     "1960",
+     "1960"
+    ],
+    "latency_s": 3.258377999998629,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-12",
+    "task": "squad",
+    "answer": "50 fund",
+    "gold": [
+     "the 50 fund",
+     "the 50 fund",
+     "50 fund"
+    ],
+    "latency_s": 2.8685536670091096,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-13",
+    "task": "squad",
+    "answer": "$680 billion",
+    "gold": [
+     "$680 billion",
+     "$680 billion",
+     "$680 billion"
+    ],
+    "latency_s": 2.8143591659900267,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-14",
+    "task": "squad",
+    "answer": "15,000",
+    "gold": [
+     "15,000",
+     "15,000",
+     "15,000"
+    ],
+    "latency_s": 1.7394034579920117,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-15",
+    "task": "squad",
+    "answer": "developing youth-oriented programming",
+    "gold": [
+     "youth-oriented programming",
+     "developing youth-oriented programming",
+     "developing youth-oriented programming"
+    ],
+    "latency_s": 3.074760208983207,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-16",
+    "task": "squad",
+    "answer": "Alfred Drury",
+    "gold": [
+     "Alfred Drury",
+     "Alfred Drury.",
+     "Alfred Drury"
+    ],
+    "latency_s": 1.2020818339951802,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-17",
+    "task": "squad",
+    "answer": "bacteriophages",
+    "gold": [
+     "bacteriophages",
+     "viral",
+     "bacteriophages"
+    ],
+    "latency_s": 1.6806857920018956,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-18",
+    "task": "squad",
+    "answer": "Preventable diseases like malaria, HIV/AIDS, pneumonia, diarrhoea and mal",
+    "gold": [
+     "diseases like malaria, HIV/AIDS, pneumonia, diarrhoea and malnutrition",
+     "Preventable diseases like malaria, HIV/AIDS, pneumonia, diarrhoea and malnutrition",
+     "Preventable diseases"
+    ],
+    "latency_s": 1.5323907500132918,
+    "em": 0.0,
+    "f1": 0.8888888888888888
+   },
+   {
+    "id": "test-squad-19",
+    "task": "squad",
+    "answer": "10 billion",
+    "gold": [
+     "around 10 billion barrels.",
+     "10 billion",
+     "10 billion"
+    ],
+    "latency_s": 1.6925760000012815,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-20",
+    "task": "squad",
+    "answer": "ten",
+    "gold": [
+     "ten seasons",
+     "ten",
+     "ten"
+    ],
+    "latency_s": 1.6412687079864554,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-21",
+    "task": "squad",
+    "answer": "antigenic variation",
+    "gold": [
+     "antigenic variation",
+     "antigenic variation",
+     "antigenic variation"
+    ],
+    "latency_s": 2.262320833018748,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-22",
+    "task": "squad",
+    "answer": "Peyton Manning",
+    "gold": [
+     "Manning",
+     "Manning",
+     "Manning"
+    ],
+    "latency_s": 2.488874709000811,
+    "em": 0.0,
+    "f1": 0.6666666666666666
+   },
+   {
+    "id": "test-squad-23",
+    "task": "squad",
+    "answer": "The Literary and Philosophical Society of Newcastle upon Tyne",
+    "gold": [
+     "The Literary and Philosophical Society of Newcastle",
+     "The Literary and Philosophical Society of Newcastle upon Tyne",
+     "The Literary and Philosophical Society of Newcastle"
+    ],
+    "latency_s": 2.9898712919966783,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-24",
+    "task": "squad",
+    "answer": "Climate Change",
+    "gold": [
+     "Climate Change",
+     "Climate Change",
+     "Climate Change"
+    ],
+    "latency_s": 2.0213484579871874,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-25",
+    "task": "squad",
+    "answer": "western",
+    "gold": [
+     "western",
+     "Yuan dynasty",
+     "western"
+    ],
+    "latency_s": 1.72817054198822,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-26",
+    "task": "squad",
+    "answer": "113",
+    "gold": [
+     "113",
+     "113",
+     "113"
+    ],
+    "latency_s": 1.7364973330113571,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-27",
+    "task": "squad",
+    "answer": "the Montreal Protocol",
+    "gold": [
+     "the Montreal Protocol",
+     "Montreal Protocol",
+     "global regulation based on the Montreal Protocol"
+    ],
+    "latency_s": 2.0557095000112895,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-28",
+    "task": "squad",
+    "answer": "friendly and supportive",
+    "gold": [
+     "friendly and supportive",
+     "friendly and supportive",
+     "friendly and supportive"
+    ],
+    "latency_s": 1.6180672500049695,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-29",
+    "task": "squad",
+    "answer": "Michael Eisner",
+    "gold": [
+     "Michael Eisner",
+     "Michael Eisner",
+     "Michael Eisner"
+    ],
+    "latency_s": 2.361226458015153,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-30",
+    "task": "squad",
+    "answer": "United Nations",
+    "gold": [
+     "the United Nations",
+     "the United Nations",
+     "the United Nations"
+    ],
+    "latency_s": 2.475993500003824,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-31",
+    "task": "squad",
+    "answer": "Basel",
+    "gold": [
+     "Basel",
+     "Basel",
+     "Basel,"
+    ],
+    "latency_s": 2.2787986249895766,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-32",
+    "task": "squad",
+    "answer": "Service Module",
+    "gold": [
+     "Service Module (SM)",
+     "cylindrical Service Module",
+     "Service Module",
+     "cylindrical Service Module",
+     "Service Module"
+    ],
+    "latency_s": 1.8595769579987973,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-33",
+    "task": "squad",
+    "answer": "Bryan Davies",
+    "gold": [
+     "Bryan Davies",
+     "Bryan Davies",
+     "Bryan Davies"
+    ],
+    "latency_s": 2.4221736660110764,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-34",
+    "task": "squad",
+    "answer": "micrometeoroid impact craters",
+    "gold": [
+     "micrometeoroid impact craters",
+     "micrometeoroid impact craters",
+     "micrometeoroid impact craters",
+     "micrometeoroid impact craters",
+     "micrometeoroid impact craters"
+    ],
+    "latency_s": 1.315074750018539,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-35",
+    "task": "squad",
+    "answer": "macrophages, neutrophils, and dendritic cells",
+    "gold": [
+     "macrophages, neutrophils, and dendritic cells",
+     "macrophages, neutrophils, and dendritic cells",
+     "macrophages, neutrophils, and dendritic cells"
+    ],
+    "latency_s": 1.7089496249973308,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-36",
+    "task": "squad",
+    "answer": "Buddhism",
+    "gold": [
+     "Buddhism",
+     "Buddhism",
+     "Buddhism"
+    ],
+    "latency_s": 2.029275792010594,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-37",
+    "task": "squad",
+    "answer": "Eliot Ness",
+    "gold": [
+     "Eliot Ness",
+     "Eliot Ness",
+     "Eliot Ness"
+    ],
+    "latency_s": 1.8920047910069115,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-38",
+    "task": "squad",
+    "answer": "indecomposability",
+    "gold": [
+     "any object can be, essentially uniquely, decomposed into its prime components",
+     "any object can be, essentially uniquely, decomposed into its prime components",
+     "any object can be, essentially uniquely, decomposed into its prime components",
+     "any object can be, essentially uniquely, decomposed into its prime components"
+    ],
+    "latency_s": 2.337199249974219,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-squad-39",
+    "task": "squad",
+    "answer": "Chinese",
+    "gold": [
+     "the Commentaries on the Classic of Changes (I Ching)",
+     "the Commentaries on the Classic of Changes"
+    ],
+    "latency_s": 2.504489500017371,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-squad-40",
+    "task": "squad",
+    "answer": "caning",
+    "gold": [
+     "caning",
+     "caning",
+     "caning"
+    ],
+    "latency_s": 2.311533582978882,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-41",
+    "task": "squad",
+    "answer": "evidence of impact process effects",
+    "gold": [
+     "impact process effects",
+     "micrometeoroid impact craters",
+     "high pressure shock waves",
+     "subjected to high pressure shock waves",
+     "evidence of impact process effects"
+    ],
+    "latency_s": 1.3226425829925574,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-42",
+    "task": "squad",
+    "answer": "middle period of classical antiquity",
+    "gold": [
+     "middle period of classical antiquity",
+     "the middle period of classical antiquity",
+     "the middle period of classical antiquity",
+     "the middle period of classical antiquity",
+     "middle period of classical antiquity"
+    ],
+    "latency_s": 2.4456971250183415,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-43",
+    "task": "squad",
+    "answer": "Edmund Bellinger",
+    "gold": [
+     "the British Landgrave Edmund Bellinger",
+     "Edmund Bellinger",
+     "Edmund Bellinger"
+    ],
+    "latency_s": 2.9028670829720795,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-44",
+    "task": "squad",
+    "answer": "2007",
+    "gold": [
+     "September 8, 2007",
+     "September 8, 2007",
+     "September 8, 2007"
+    ],
+    "latency_s": 1.308907625003485,
+    "em": 0.0,
+    "f1": 0.5
+   },
+   {
+    "id": "test-squad-45",
+    "task": "squad",
+    "answer": "Olivier Messiaen",
+    "gold": [
+     "Olivier Messiaen",
+     "Olivier Messiaen",
+     "Olivier Messiaen",
+     "Olivier Messiaen"
+    ],
+    "latency_s": 2.421745125000598,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-46",
+    "task": "squad",
+    "answer": "2007",
+    "gold": [
+     "2007",
+     "2007",
+     "2007"
+    ],
+    "latency_s": 2.384599791985238,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-47",
+    "task": "squad",
+    "answer": "60",
+    "gold": [
+     "60",
+     "60",
+     "60"
+    ],
+    "latency_s": 2.037553125002887,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-48",
+    "task": "squad",
+    "answer": "The View and The Chew",
+    "gold": [
+     "The View and The Chew",
+     "The View and The Chew",
+     "The View and The Chew"
+    ],
+    "latency_s": 2.0226213339774404,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-49",
+    "task": "squad",
+    "answer": "178",
+    "gold": [
+     "178",
+     "178",
+     "178"
+    ],
+    "latency_s": 1.3481303750013467,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-50",
+    "task": "squad",
+    "answer": "three",
+    "gold": [
+     "three",
+     "three",
+     "three"
+    ],
+    "latency_s": 2.364566250005737,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-51",
+    "task": "squad",
+    "answer": "because the Uighurs surrendered peacefully without violently resisting",
+    "gold": [
+     "the Uighurs surrendered peacefully without violently resisting",
+     "Uighurs surrendered peacefully without violently resisting",
+     "surrendered peacefully without violently resisting"
+    ],
+    "latency_s": 1.5058373749780003,
+    "em": 0.0,
+    "f1": 0.923076923076923
+   },
+   {
+    "id": "test-squad-52",
+    "task": "squad",
+    "answer": "100% oxygen",
+    "gold": [
+     "100% oxygen",
+     "electrical",
+     "100% oxygen",
+     "oxygen atmosphere",
+     "100% oxygen"
+    ],
+    "latency_s": 1.4902511670079548,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-53",
+    "task": "squad",
+    "answer": "1253",
+    "gold": [
+     "1253",
+     "1253",
+     "1253"
+    ],
+    "latency_s": 1.659524209011579,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-54",
+    "task": "squad",
+    "answer": "four",
+    "gold": [
+     "four",
+     "four",
+     "four"
+    ],
+    "latency_s": 2.5888030840142164,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-55",
+    "task": "squad",
+    "answer": "through Kingdom of Qocho and Tibetan intermediaries",
+    "gold": [
+     "through Kingdom of Qocho and Tibetan intermediaries",
+     "through Kingdom of Qocho and Tibetan intermediaries",
+     "through Kingdom of Qocho and Tibetan intermediaries"
+    ],
+    "latency_s": 2.6803970409964677,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-56",
+    "task": "squad",
+    "answer": "Festival of the Arts",
+    "gold": [
+     "Festival of the Arts",
+     "Festival of the Arts",
+     "Festival of the Arts"
+    ],
+    "latency_s": 2.486521040991647,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-57",
+    "task": "squad",
+    "answer": "stress tensor",
+    "gold": [
+     "pressure terms",
+     "stress tensor",
+     "pressure terms associated with forces that act normal to the cross-sectional area (the matrix diagonals of the tensor) as well as shear terms"
+    ],
+    "latency_s": 1.342709124990506,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-58",
+    "task": "squad",
+    "answer": "mass and force are fixed",
+    "gold": [
+     "fixed",
+     "an equality",
+     "fixed",
+     "fixed",
+     "unclear"
+    ],
+    "latency_s": 1.768926000018837,
+    "em": 0.0,
+    "f1": 0.33333333333333337
+   },
+   {
+    "id": "test-squad-59",
+    "task": "squad",
+    "answer": "anticlines and synclines",
+    "gold": [
+     "anticlines and synclines",
+     "overturned anticline",
+     "anticlines and synclines"
+    ],
+    "latency_s": 1.017465999990236,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-60",
+    "task": "squad",
+    "answer": "Newcastle University's student's union building",
+    "gold": [
+     "Newcastle University's student's union building",
+     "Newcastle University",
+     "Newcastle University's student's union building"
+    ],
+    "latency_s": 2.429458041995531,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-61",
+    "task": "squad",
+    "answer": "New Collegiate Division",
+    "gold": [
+     "the New Collegiate Division",
+     "New Collegiate Division",
+     "New Collegiate Division"
+    ],
+    "latency_s": 2.224523082986707,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-62",
+    "task": "squad",
+    "answer": "New France",
+    "gold": [
+     "New France",
+     "New France",
+     "New France"
+    ],
+    "latency_s": 1.085152499988908,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-63",
+    "task": "squad",
+    "answer": "25 percent",
+    "gold": [
+     "25 percent",
+     "25 percent",
+     "25"
+    ],
+    "latency_s": 0.8527451249829028,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-64",
+    "task": "squad",
+    "answer": "first millennium AD",
+    "gold": [
+     "By the first millennium AD",
+     "By the first millennium AD",
+     "first millennium AD"
+    ],
+    "latency_s": 2.262874334002845,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-65",
+    "task": "squad",
+    "answer": "vaccination",
+    "gold": [
+     "vaccination",
+     "vaccination",
+     "vaccination"
+    ],
+    "latency_s": 1.8769114160095342,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-66",
+    "task": "squad",
+    "answer": "United States",
+    "gold": [
+     "United States",
+     "United States",
+     "United States"
+    ],
+    "latency_s": 2.1707381249871105,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-67",
+    "task": "squad",
+    "answer": "Pleurobrachia",
+    "gold": [
+     "Pleurobrachia, Beroe and Mnemiopsis",
+     "Pleurobrachia, Beroe and Mnemiopsis",
+     "Pleurobrachia, Beroe and Mnemiopsis"
+    ],
+    "latency_s": 1.2323000830074307,
+    "em": 0.0,
+    "f1": 0.4
+   },
+   {
+    "id": "test-squad-68",
+    "task": "squad",
+    "answer": "the convecting mantle",
+    "gold": [
+     "the convecting mantle",
+     "convection of the mantle",
+     "convection of the mantle",
+     "the convecting mantle"
+    ],
+    "latency_s": 1.2456231249962002,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-69",
+    "task": "squad",
+    "answer": "ABC Modern",
+    "gold": [
+     "ABC Modern",
+     "ABC Modern",
+     "ABC Modern"
+    ],
+    "latency_s": 1.3824413339898456,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-70",
+    "task": "squad",
+    "answer": "Monday Night Football",
+    "gold": [
+     "Monday Night Football",
+     "Monday Night Football",
+     "Monday Night Football"
+    ],
+    "latency_s": 2.5917910420103,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-71",
+    "task": "squad",
+    "answer": "1530",
+    "gold": [
+     "1530",
+     "1523",
+     "1530"
+    ],
+    "latency_s": 1.4168315830174834,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-72",
+    "task": "squad",
+    "answer": "William Hartnell and Patrick Troughton",
+    "gold": [
+     "William Hartnell and Patrick Troughton",
+     "William Hartnell and Patrick Troughton",
+     "William Hartnell and Patrick Troughton"
+    ],
+    "latency_s": 1.8593927079928108,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-73",
+    "task": "squad",
+    "answer": "296",
+    "gold": [
+     "296",
+     "296",
+     "296"
+    ],
+    "latency_s": 2.4850945830112323,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-74",
+    "task": "squad",
+    "answer": "Sullivan Bay",
+    "gold": [
+     "Sullivan Bay",
+     "Sullivan Bay",
+     "Sullivan Bay"
+    ],
+    "latency_s": 2.542748916981509,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-75",
+    "task": "squad",
+    "answer": "Jazd\u00f3w",
+    "gold": [
+     "Jazd\u00f3w",
+     "Jazd\u00f3w",
+     "Jazd\u00f3w"
+    ],
+    "latency_s": 1.4697845829941798,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-76",
+    "task": "squad",
+    "answer": "bachelor's degree",
+    "gold": [
+     "a bachelor's degree",
+     "bachelor's degree",
+     "bachelor's"
+    ],
+    "latency_s": 2.199726874998305,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-77",
+    "task": "squad",
+    "answer": "five times lower",
+    "gold": [
+     "five times lower viewership",
+     "five times",
+     "five times"
+    ],
+    "latency_s": 1.367116542009171,
+    "em": 0.0,
+    "f1": 0.8571428571428571
+   },
+   {
+    "id": "test-squad-78",
+    "task": "squad",
+    "answer": "842",
+    "gold": [
+     "382 kg",
+     "382",
+     "382",
+     "382",
+     "382 kg"
+    ],
+    "latency_s": 1.942185249994509,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-squad-79",
+    "task": "squad",
+    "answer": "Citadel Broadcasting",
+    "gold": [
+     "Citadel Broadcasting",
+     "Citadel Broadcasting",
+     "Citadel Broadcasting"
+    ],
+    "latency_s": 3.0913338340178598,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-80",
+    "task": "squad",
+    "answer": "Grumman",
+    "gold": [
+     "Grumman",
+     "Grumman",
+     "Grumman",
+     "Grumman",
+     "Grumman"
+    ],
+    "latency_s": 1.212461249990156,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-81",
+    "task": "squad",
+    "answer": "Henry Cole",
+    "gold": [
+     "Henry Cole",
+     "Henry Cole,",
+     "Henry Cole"
+    ],
+    "latency_s": 2.06233429198619,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-82",
+    "task": "squad",
+    "answer": "the characteristics of the contact between the surface and the object",
+    "gold": [
+     "applied force",
+     "applied force",
+     "applied force",
+     "applied force",
+     "applied force"
+    ],
+    "latency_s": 1.222134458977962,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-squad-83",
+    "task": "squad",
+    "answer": "British and German",
+    "gold": [
+     "governors of British East Africa (as the Protectorate was generally known) and German East Africa",
+     "British East Africa (as the Protectorate was generally known) and German East Africa",
+     "British East Africa (as the Protectorate was generally known) and German East Africa"
+    ],
+    "latency_s": 1.9571068749937695,
+    "em": 0.0,
+    "f1": 0.4
+   },
+   {
+    "id": "test-squad-84",
+    "task": "squad",
+    "answer": "over 100",
+    "gold": [
+     "100",
+     "over 100",
+     "100"
+    ],
+    "latency_s": 1.6843267910007853,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-85",
+    "task": "squad",
+    "answer": "English",
+    "gold": [
+     "Kenya's various ethnic groups typically speak their mother tongues within their own communities",
+     "mother tongues",
+     "mother tongues"
+    ],
+    "latency_s": 2.6065279169997666,
+    "em": 0.0,
+    "f1": 0.0
+   },
+   {
+    "id": "test-squad-86",
+    "task": "squad",
+    "answer": "interacting and working directly with students",
+    "gold": [
+     "interacting and working directly with students",
+     "more time interacting and working directly with students",
+     "interacting and working directly with students"
+    ],
+    "latency_s": 2.5006321250111796,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-87",
+    "task": "squad",
+    "answer": "Public-Private Partnering (PPPs) aka private finance initiatives (PFIs",
+    "gold": [
+     "Public-Private Partnering",
+     "Public-Private Partnering",
+     "Public-Private Partnering"
+    ],
+    "latency_s": 1.5912919169932138,
+    "em": 0.0,
+    "f1": 0.4
+   },
+   {
+    "id": "test-squad-88",
+    "task": "squad",
+    "answer": "Fred Pierce",
+    "gold": [
+     "Fred Pierce",
+     "Fred Pierce"
+    ],
+    "latency_s": 1.4537846249877475,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-89",
+    "task": "squad",
+    "answer": "1970",
+    "gold": [
+     "1970",
+     "1970",
+     "1970"
+    ],
+    "latency_s": 1.3384704590134788,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-90",
+    "task": "squad",
+    "answer": "60%",
+    "gold": [
+     "60%",
+     "60%",
+     "60%"
+    ],
+    "latency_s": 2.2192665000038687,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-91",
+    "task": "squad",
+    "answer": "Han Chinese and Khitans",
+    "gold": [
+     "Han Chinese and Khitans",
+     "Han Chinese and Khitans",
+     "Han Chinese and Khitans"
+    ],
+    "latency_s": 1.7912614999804646,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-92",
+    "task": "squad",
+    "answer": "1978",
+    "gold": [
+     "1978",
+     "1978",
+     "1978"
+    ],
+    "latency_s": 1.4952639160037506,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-93",
+    "task": "squad",
+    "answer": "beta decay",
+    "gold": [
+     "beta decay",
+     "beta decay (of neutrons in atomic nuclei)",
+     "beta decay",
+     "beta decay"
+    ],
+    "latency_s": 2.4137032910075504,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-94",
+    "task": "squad",
+    "answer": "surrogate parent",
+    "gold": [
+     "surrogate",
+     "surrogate",
+     "surrogate",
+     "surrogate"
+    ],
+    "latency_s": 1.4900554580090102,
+    "em": 0.0,
+    "f1": 0.6666666666666666
+   },
+   {
+    "id": "test-squad-95",
+    "task": "squad",
+    "answer": "Battlestar Galactica and Bionic Woman",
+    "gold": [
+     "Battlestar Galactica and Bionic Woman",
+     "Battlestar Galactica and Bionic Woman",
+     "Battlestar Galactica and Bionic Woman"
+    ],
+    "latency_s": 1.630399458023021,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-96",
+    "task": "squad",
+    "answer": "Malindi",
+    "gold": [
+     "City of Malindi",
+     "City of Malindi",
+     "City of Malindi"
+    ],
+    "latency_s": 2.4055695419956464,
+    "em": 0.0,
+    "f1": 0.5
+   },
+   {
+    "id": "test-squad-97",
+    "task": "squad",
+    "answer": "over $40 million",
+    "gold": [
+     "over $40 million",
+     "over $40 million",
+     "over $40 million"
+    ],
+    "latency_s": 2.072125540988054,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-98",
+    "task": "squad",
+    "answer": "normal force",
+    "gold": [
+     "normal",
+     "normal force",
+     "normal force",
+     "normal force"
+    ],
+    "latency_s": 2.1615419579902664,
+    "em": 1.0,
+    "f1": 1.0
+   },
+   {
+    "id": "test-squad-99",
+    "task": "squad",
+    "answer": "neuronal dendrites",
+    "gold": [
+     "neuronal dendrites",
+     "neuronal dendrites",
+     "neuronal dendrites"
+    ],
+    "latency_s": 2.0341648329922464,
+    "em": 1.0,
+    "f1": 1.0
+   }
+  ],
+  "memory_after": {
+   "footprint_bytes": 5639241728.0,
+   "footprint_peak_bytes": 7210008576.0
+  }
+ },
+ "long": [
+  {
+   "id": "long-0",
+   "n_tokens": 7273,
+   "num_ctx": 8192,
+   "ingest_s": 13.92990266700508,
+   "ingest_telemetry_s": 0.0,
+   "questions": [
+    {
+     "task": "code",
+     "depth": 0.0,
+     "answer": "x * x + 1",
+     "gold": [
+      "x * 7 + 11"
+     ],
+     "latency_s": 1.032943875005003,
+     "latency_model_s": 1.032943875005003,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.3333333333333333
+    },
+    {
+     "task": "facts",
+     "depth": 0.086,
+     "answer": "2699",
+     "gold": [
+      "2699"
+     ],
+     "latency_s": 1.0017998330004048,
+     "latency_model_s": 1.0017998330004048,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.264,
+     "answer": "3432",
+     "gold": [
+      "3432"
+     ],
+     "latency_s": 0.9981175840075593,
+     "latency_model_s": 0.9981175840075593,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.353,
+     "answer": "4084",
+     "gold": [
+      "4084"
+     ],
+     "latency_s": 1.0111867919913493,
+     "latency_model_s": 1.0111867919913493,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.436,
+     "answer": "Uloth Devpra",
+     "gold": [
+      "Falsut Zento"
+     ],
+     "latency_s": 0.9937687919882592,
+     "latency_model_s": 0.9937687919882592,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    },
+    {
+     "task": "code",
+     "depth": 0.573,
+     "answer": "561",
+     "gold": [
+      "561"
+     ],
+     "latency_s": 1.0408030420076102,
+     "latency_model_s": 1.0408030420076102,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.792,
+     "answer": "45",
+     "gold": [
+      "24"
+     ],
+     "latency_s": 0.9937513749755453,
+     "latency_model_s": 0.9937513749755453,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.878,
+     "answer": "5353",
+     "gold": [
+      "5353"
+     ],
+     "latency_s": 0.9814376250142232,
+     "latency_model_s": 0.9814376250142232,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    }
+   ],
+   "memory": {
+    "footprint_bytes": 4447010816.0,
+    "footprint_peak_bytes": 5462032384.0,
+    "ollama_ps": {
+     "models": [
+      {
+       "name": "qwen3-1.7b-base-f16:latest",
+       "model": "qwen3-1.7b-base-f16:latest",
+       "size": 4346046480,
+       "digest": "c8a9a31145150f092c5357d246cbcffbbeac104d2e30d2f697d0d125c502bd54",
+       "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "BF16"
+       },
+       "expires_at": "2026-12-01T14:41:01.344439+04:00",
+       "size_vram": 4346046480,
+       "context_length": 2048,
+       "runner": "mlx"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "long-1",
+   "n_tokens": 7238,
+   "num_ctx": 8192,
+   "ingest_s": 13.89087491700775,
+   "ingest_telemetry_s": 0.0,
+   "questions": [
+    {
+     "task": "facts",
+     "depth": 0.0,
+     "answer": "4875",
+     "gold": [
+      "4875"
+     ],
+     "latency_s": 1.0298057500040159,
+     "latency_model_s": 1.0298057500040159,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.112,
+     "answer": "6811",
+     "gold": [
+      "6811"
+     ],
+     "latency_s": 0.991862625000067,
+     "latency_model_s": 0.991862625000067,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.343,
+     "answer": "x + 6 * 17",
+     "gold": [
+      "x + 6 * 17"
+     ],
+     "latency_s": 1.0285983329813462,
+     "latency_model_s": 1.0285983329813462,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.446,
+     "answer": "7752",
+     "gold": [
+      "7752"
+     ],
+     "latency_s": 0.9655045419931412,
+     "latency_model_s": 0.9655045419931412,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.536,
+     "answer": "641",
+     "gold": [
+      "641"
+     ],
+     "latency_s": 1.004973125003744,
+     "latency_model_s": 1.004973125003744,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.666,
+     "answer": "1628",
+     "gold": [
+      "1628"
+     ],
+     "latency_s": 0.9785402500128839,
+     "latency_model_s": 0.9785402500128839,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.778,
+     "answer": "387",
+     "gold": [
+      "387"
+     ],
+     "latency_s": 1.003224499989301,
+     "latency_model_s": 1.003224499989301,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.886,
+     "answer": "x + 5 * 11",
+     "gold": [
+      "x + 5 * 11"
+     ],
+     "latency_s": 0.9962272919947281,
+     "latency_model_s": 0.9962272919947281,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    }
+   ],
+   "memory": {
+    "footprint_bytes": 5284823040.0,
+    "footprint_peak_bytes": 5683281920.0,
+    "ollama_ps": {
+     "models": [
+      {
+       "name": "qwen3-1.7b-base-f16:latest",
+       "model": "qwen3-1.7b-base-f16:latest",
+       "size": 5189920784,
+       "digest": "c8a9a31145150f092c5357d246cbcffbbeac104d2e30d2f697d0d125c502bd54",
+       "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "BF16"
+       },
+       "expires_at": "2026-12-01T14:41:23.307572+04:00",
+       "size_vram": 5189920784,
+       "context_length": 2048,
+       "runner": "mlx"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "long-2",
+   "n_tokens": 15832,
+   "num_ctx": 16384,
+   "ingest_s": 55.77344020799501,
+   "ingest_telemetry_s": 0.0,
+   "questions": [
+    {
+     "task": "code",
+     "depth": 0.0,
+     "answer": "x * x + 15",
+     "gold": [
+      "x * x + 15"
+     ],
+     "latency_s": 1.481784208008321,
+     "latency_model_s": 1.481784208008321,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.149,
+     "answer": "7745",
+     "gold": [
+      "7745"
+     ],
+     "latency_s": 39.045926624996355,
+     "latency_model_s": 39.045926624996355,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.188,
+     "answer": "Rosros Rosvor",
+     "gold": [
+      "Nolvex Ashhix"
+     ],
+     "latency_s": 1.3351933339727111,
+     "latency_model_s": 1.3351933339727111,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.294,
+     "answer": "Ixcal",
+     "gold": [
+      "Ixcal"
+     ],
+     "latency_s": 1.3417174580099527,
+     "latency_model_s": 1.3417174580099527,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.467,
+     "answer": "18",
+     "gold": [
+      "44"
+     ],
+     "latency_s": 1.5076927920163143,
+     "latency_model_s": 1.5076927920163143,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.795,
+     "answer": "4495",
+     "gold": [
+      "8334"
+     ],
+     "latency_s": 1.8543628329935018,
+     "latency_model_s": 1.8543628329935018,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    },
+    {
+     "task": "code",
+     "depth": 0.838,
+     "answer": "215",
+     "gold": [
+      "215"
+     ],
+     "latency_s": 3.6529781249992084,
+     "latency_model_s": 3.6529781249992084,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.938,
+     "answer": "Dorkro",
+     "gold": [
+      "Dorkro"
+     ],
+     "latency_s": 50.72031949998927,
+     "latency_model_s": 50.72031949998927,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    }
+   ],
+   "memory": {
+    "footprint_bytes": 6328156160.0,
+    "footprint_peak_bytes": 8154775552.0,
+    "ollama_ps": {
+     "models": [
+      {
+       "name": "qwen3-1.7b-base-f16:latest",
+       "model": "qwen3-1.7b-base-f16:latest",
+       "size": 6234040336,
+       "digest": "c8a9a31145150f092c5357d246cbcffbbeac104d2e30d2f697d0d125c502bd54",
+       "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "BF16"
+       },
+       "expires_at": "2026-12-01T14:44:00.073571+04:00",
+       "size_vram": 6234040336,
+       "context_length": 2048,
+       "runner": "mlx"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "long-3",
+   "n_tokens": 15656,
+   "num_ctx": 16384,
+   "ingest_s": 74.6835734579945,
+   "ingest_telemetry_s": 0.0,
+   "questions": [
+    {
+     "task": "code",
+     "depth": 0.0,
+     "answer": "389",
+     "gold": [
+      "389"
+     ],
+     "latency_s": 68.36927500000456,
+     "latency_model_s": 68.36927500000456,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.116,
+     "answer": "440",
+     "gold": [
+      "440"
+     ],
+     "latency_s": 1.3497091660101432,
+     "latency_model_s": 1.3497091660101432,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.252,
+     "answer": "3091",
+     "gold": [
+      "3091"
+     ],
+     "latency_s": 1.4904800000076648,
+     "latency_model_s": 1.4904800000076648,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.368,
+     "answer": "(x - 17) * 4",
+     "gold": [
+      "(x - 17) * 4"
+     ],
+     "latency_s": 1.5664468750183005,
+     "latency_model_s": 1.5664468750183005,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.578,
+     "answer": "10",
+     "gold": [
+      "106"
+     ],
+     "latency_s": 1.9120454579824582,
+     "latency_model_s": 1.9120454579824582,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    },
+    {
+     "task": "code",
+     "depth": 0.684,
+     "answer": "x + 4 * 18",
+     "gold": [
+      "x + 4 * 18"
+     ],
+     "latency_s": 2.428890417009825,
+     "latency_model_s": 2.428890417009825,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.775,
+     "answer": "6439",
+     "gold": [
+      "6439"
+     ],
+     "latency_s": 1.844090958009474,
+     "latency_model_s": 1.844090958009474,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.891,
+     "answer": "13",
+     "gold": [
+      "29"
+     ],
+     "latency_s": 1.8105891669983976,
+     "latency_model_s": 1.8105891669983976,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    }
+   ],
+   "memory": {
+    "footprint_bytes": 5392826368.0,
+    "footprint_peak_bytes": 8154775552.0,
+    "ollama_ps": {
+     "models": [
+      {
+       "name": "qwen3-1.7b-base-f16:latest",
+       "model": "qwen3-1.7b-base-f16:latest",
+       "size": 5293451280,
+       "digest": "c8a9a31145150f092c5357d246cbcffbbeac104d2e30d2f697d0d125c502bd54",
+       "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "BF16"
+       },
+       "expires_at": "2026-12-01T14:46:36.252364+04:00",
+       "size_vram": 5293451280,
+       "context_length": 2048,
+       "runner": "mlx"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "long-4",
+   "n_tokens": 29737,
+   "num_ctx": 30720,
+   "ingest_s": 147.43599195798743,
+   "ingest_telemetry_s": 0.0,
+   "questions": [
+    {
+     "task": "code",
+     "depth": 0.033,
+     "answer": "x * x + 1",
+     "gold": [
+      "x * x + 10"
+     ],
+     "latency_s": 142.10564320898266,
+     "latency_model_s": 142.10564320898266,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.6666666666666666
+    },
+    {
+     "task": "code",
+     "depth": 0.171,
+     "answer": "431",
+     "gold": [
+      "431"
+     ],
+     "latency_s": 145.73353504101397,
+     "latency_model_s": 145.73353504101397,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.331,
+     "answer": "1",
+     "gold": [
+      "43"
+     ],
+     "latency_s": 142.1427872920176,
+     "latency_model_s": 142.1427872920176,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    },
+    {
+     "task": "code",
+     "depth": 0.443,
+     "answer": "10",
+     "gold": [
+      "67"
+     ],
+     "latency_s": 148.9874858330004,
+     "latency_model_s": 148.9874858330004,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.558,
+     "answer": "2391",
+     "gold": [
+      "2391"
+     ],
+     "latency_s": 146.23824458298623,
+     "latency_model_s": 146.23824458298623,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.679,
+     "answer": "10",
+     "gold": [
+      "43"
+     ],
+     "latency_s": 149.31422162498347,
+     "latency_model_s": 149.31422162498347,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.825,
+     "answer": "5661",
+     "gold": [
+      "5661"
+     ],
+     "latency_s": 141.8224972920143,
+     "latency_model_s": 141.8224972920143,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.948,
+     "answer": "Sutnol",
+     "gold": [
+      "Wixgruwen"
+     ],
+     "latency_s": 140.69959595799446,
+     "latency_model_s": 140.69959595799446,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    }
+   ],
+   "memory": {
+    "footprint_bytes": 6969884672.0,
+    "footprint_peak_bytes": 10737418240.0,
+    "ollama_ps": {
+     "models": [
+      {
+       "name": "qwen3-1.7b-base-f16:latest",
+       "model": "qwen3-1.7b-base-f16:latest",
+       "size": 6876293136,
+       "digest": "c8a9a31145150f092c5357d246cbcffbbeac104d2e30d2f697d0d125c502bd54",
+       "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "BF16"
+       },
+       "expires_at": "2026-12-01T15:08:20.827943+04:00",
+       "size_vram": 6876293136,
+       "context_length": 2048,
+       "runner": "mlx"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "long-5",
+   "n_tokens": 29367,
+   "num_ctx": 29696,
+   "ingest_s": 136.28757787501672,
+   "ingest_telemetry_s": 0.0,
+   "questions": [
+    {
+     "task": "code",
+     "depth": 0.0,
+     "answer": "49",
+     "gold": [
+      "45"
+     ],
+     "latency_s": 138.04757129200152,
+     "latency_model_s": 138.04757129200152,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    },
+    {
+     "task": "code",
+     "depth": 0.159,
+     "answer": "338",
+     "gold": [
+      "560"
+     ],
+     "latency_s": 139.2508148329798,
+     "latency_model_s": 139.2508148329798,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.264,
+     "answer": "9490",
+     "gold": [
+      "9490"
+     ],
+     "latency_s": 139.4538967910048,
+     "latency_model_s": 139.4538967910048,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.386,
+     "answer": "608",
+     "gold": [
+      "608"
+     ],
+     "latency_s": 139.16644954201183,
+     "latency_model_s": 139.16644954201183,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    },
+    {
+     "task": "code",
+     "depth": 0.506,
+     "answer": "x + 8 * 20",
+     "gold": [
+      "x + 8 * 2"
+     ],
+     "latency_s": 143.03293549999944,
+     "latency_model_s": 143.03293549999944,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.6666666666666666
+    },
+    {
+     "task": "code",
+     "depth": 0.691,
+     "answer": "(x - 11) * 9",
+     "gold": [
+      "(x - 5) * 7"
+     ],
+     "latency_s": 137.43092908299877,
+     "latency_model_s": 137.43092908299877,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.3333333333333333
+    },
+    {
+     "task": "code",
+     "depth": 0.851,
+     "answer": "16",
+     "gold": [
+      "116"
+     ],
+     "latency_s": 138.64493750000838,
+     "latency_model_s": 138.64493750000838,
+     "telemetry_s": 0.0,
+     "em": 0.0,
+     "f1": 0.0
+    },
+    {
+     "task": "facts",
+     "depth": 0.978,
+     "answer": "5473",
+     "gold": [
+      "5473"
+     ],
+     "latency_s": 139.18077812500997,
+     "latency_model_s": 139.18077812500997,
+     "telemetry_s": 0.0,
+     "em": 1.0,
+     "f1": 1.0
+    }
+   ],
+   "memory": {
+    "footprint_bytes": 6912212992.0,
+    "footprint_peak_bytes": 10737418240.0,
+    "ollama_ps": {
+     "models": [
+      {
+       "name": "qwen3-1.7b-base-f16:latest",
+       "model": "qwen3-1.7b-base-f16:latest",
+       "size": 6817572880,
+       "digest": "c8a9a31145150f092c5357d246cbcffbbeac104d2e30d2f697d0d125c502bd54",
+       "details": {
+        "parent_model": "",
+        "format": "safetensors",
+        "family": "",
+        "families": null,
+        "parameter_size": "",
+        "quantization_level": "BF16"
+       },
+       "expires_at": "2026-12-01T15:29:11.478014+04:00",
+       "size_vram": 6817572880,
+       "context_length": 2048,
+       "runner": "mlx"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "long_set": "system/longtest2_SEALED.json"
+}

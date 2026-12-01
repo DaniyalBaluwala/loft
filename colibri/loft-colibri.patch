@@ -1,0 +1,280 @@
+diff --git a/c/prefix_store.h b/c/prefix_store.h
+index 28d3c67..ceb5bf1 100644
+--- a/c/prefix_store.h
++++ b/c/prefix_store.h
+@@ -43,6 +43,24 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <fcntl.h>
++#include <unistd.h>
++#include <sys/stat.h>
++#include <time.h>
++
++/* Tiered memory (SSD-backed prefix store): with COLI_PREFIX_STORE_DIR=<dir>, every block's K/V rows
++ * are written to a file in <dir> as soon as the block is saved, and its RAM copy is freed; only the
++ * block's tokens stay in RAM. A lookup that takes the block reads its rows back from the SSD. Files
++ * are written and read with the page cache bypassed (F_NOCACHE on macOS), so a reload is a real SSD
++ * read and the RAM the rows took is really given back. Unset: the store keeps rows in RAM as before. */
++static inline double coli_ps_now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + t.tv_nsec * 1e-9; }
++static inline int coli_ps_nocache_fd(const char *path, int flags) {
++    int fd = open(path, flags, 0644);
++#ifdef __APPLE__
++    if (fd >= 0) fcntl(fd, F_NOCACHE, 1);
++#endif
++    return fd;
++}
+ 
+ #ifndef COLI_PS_RAM_FLOOR_MB
+ #define COLI_PS_RAM_FLOOR_MB 1536
+@@ -63,6 +81,7 @@ typedef struct {
+     int refs;                   /* blocks and checkpoints that follow it */
+     uint64_t used;
+     int live;
++    int on_disk;                /* rows in <dir>/blk_<key>_<index>.kv, not in RAM */
+ } ColiPsBlock;
+ 
+ typedef struct {
+@@ -87,8 +106,36 @@ typedef struct {
+     size_t bytes, budget;
+     uint64_t tick;
+     unsigned long long lookups, hits, hit_tokens, saves, blocks_new, evicted;
++    char dir[1024];             /* COLI_PREFIX_STORE_DIR: rows of whole blocks live on the SSD */
++    unsigned long long ssd_w_bytes, ssd_r_bytes, ssd_blocks_read;
++    unsigned long long disk_bytes, disk_budget;   /* rows on the SSD now; COLI_PREFIX_STORE_DISK_MB */
++    double ssd_w_s, ssd_r_s;
+ } ColiPrefixStore;
+ 
++static inline void coli_ps_blk_path(const ColiPrefixStore *s, const ColiPsBlock *b, int i, char *out, size_t n) {
++    snprintf(out, n, "%s/blk_%016llx_%d.kv", s->dir, (unsigned long long)b->key, i);
++}
++static inline int coli_ps_disk_write(ColiPrefixStore *s, const char *path, const void *buf, size_t n) {
++    double t = coli_ps_now();
++    int fd = coli_ps_nocache_fd(path, O_WRONLY | O_CREAT | O_TRUNC);
++    if (fd < 0) return 0;
++    size_t off = 0;
++    while (off < n) { ssize_t w = write(fd, (const char *)buf + off, n - off); if (w <= 0) { close(fd); unlink(path); return 0; } off += (size_t)w; }
++    close(fd);
++    s->ssd_w_bytes += n; s->ssd_w_s += coli_ps_now() - t;
++    return 1;
++}
++static inline int coli_ps_disk_read(ColiPrefixStore *s, const char *path, void *buf, size_t n) {
++    double t = coli_ps_now();
++    int fd = coli_ps_nocache_fd(path, O_RDONLY);
++    if (fd < 0) return 0;
++    size_t off = 0;
++    while (off < n) { ssize_t r = pread(fd, (char *)buf + off, n - off, (off_t)off); if (r <= 0) { close(fd); return 0; } off += (size_t)r; }
++    close(fd);
++    s->ssd_r_bytes += n; s->ssd_r_s += coli_ps_now() - t; s->ssd_blocks_read++;
++    return 1;
++}
++
+ /* What a lookup found: P positions (0: nothing), the blocks on the way (depth of them) and the
+  * checkpoint (-1: blocks alone). */
+ typedef struct { int P, depth, ck; int *path; } ColiPsHit;
+@@ -150,6 +197,7 @@ static inline void coli_ps_block_drop(ColiPrefixStore *s, int i) {
+     coli_ps_ht_del(s, b->key, i);
+     if (b->parent >= 0) s->blk[b->parent].refs--;
+     s->bytes -= b->bytes;
++    if (b->on_disk) { char pth[1100]; coli_ps_blk_path(s, b, i, pth, sizeof pth); unlink(pth); s->disk_bytes -= s->blk_bytes; }
+     free(b->tok); free(b->rows);
+     memset(b, 0, sizeof *b);
+ }
+@@ -164,7 +212,13 @@ static inline void coli_ps_ckpt_drop(ColiPrefixStore *s, int i) {
+ }
+ static inline void coli_ps_clear(ColiPrefixStore *s) {
+     for (int i = 0; i < s->nck; i++) coli_ps_ckpt_drop(s, i);
+-    for (int i = 0; i < s->nblk; i++) { ColiPsBlock *b = &s->blk[i]; if (b->live) { free(b->tok); free(b->rows); } }
++    for (int i = 0; i < s->nblk; i++) {
++        ColiPsBlock *b = &s->blk[i];
++        if (b->live) {
++            if (b->on_disk) { char pth[1100]; coli_ps_blk_path(s, b, i, pth, sizeof pth); unlink(pth); }
++            free(b->tok); free(b->rows);
++        }
++    }
+     free(s->blk); free(s->ck); free(s->ht);
+     s->blk = NULL; s->ck = NULL; s->ht = NULL;
+     s->nblk = s->cblk = s->nck = s->cck = s->htcap = s->htused = 0;
+@@ -311,8 +365,18 @@ static inline int coli_ps_lookup(ColiPrefixStore *s, const int *ids, int n, int
+  * engine says the parts hold those positions' rows already (the slot's record shares them with the
+  * prompt). Its checkpoint's state, NULL for blocks alone. The parts must hold P rows. */
+ static inline void *coli_ps_load_from(ColiPrefixStore *s, const ColiPsHit *h, const ColiPsPart *parts, int nparts, int keep) {
+-    for (int k = keep > 0 ? keep / s->B : 0; k < h->depth; k++)
+-        coli_ps_rows(parts, nparts, k * s->B, s->B, (char *)s->blk[h->path[k]].rows, 0);
++    char *scratch = NULL;
++    for (int k = keep > 0 ? keep / s->B : 0; k < h->depth; k++) {
++        ColiPsBlock *b = &s->blk[h->path[k]];
++        if (b->on_disk) {   /* tiered memory: the block's rows come back from the SSD */
++            char pth[1100];
++            if (!scratch && !(scratch = (char *)malloc(s->blk_bytes))) { fprintf(stderr, "[PREFIX] OOM reading a block\n"); exit(1); }
++            coli_ps_blk_path(s, b, h->path[k], pth, sizeof pth);
++            if (!coli_ps_disk_read(s, pth, scratch, s->blk_bytes)) { fprintf(stderr, "[PREFIX] cannot read %s\n", pth); exit(1); }
++            coli_ps_rows(parts, nparts, k * s->B, s->B, scratch, 0);
++        } else coli_ps_rows(parts, nparts, k * s->B, s->B, (char *)b->rows, 0);
++    }
++    free(scratch);
+     s->hits++; s->hit_tokens += (unsigned long long)h->P;
+     if (h->ck < 0) return NULL;
+     const ColiPsCkpt *c = &s->ck[h->ck];
+@@ -343,8 +407,12 @@ static inline void coli_ps_unwind(ColiPrefixStore *s, int cur, int n) {
+  * it. */
+ static inline int coli_ps_save(ColiPrefixStore *s, const int *ids, int P, const ColiPsPart *parts, int nparts,
+                                void *state, size_t state_bytes, void (*state_free)(void *), double avail_mb) {
++    /* tiered: whole blocks' rows go to the SSD, so RAM holds tokens, the tail's rows and the state */
++    const size_t ram_cost = s->dir[0]
++        ? (size_t)P * sizeof(int) + (state ? coli_ps_span(parts, nparts, P % s->B) + state_bytes : 0)
++        : coli_ps_cost(parts, nparts, state ? P : P / s->B * s->B, state ? state_bytes : 0);
+     if (!s->on || P < 1 || !coli_ps_parts_hold(parts, nparts, P) || !coli_ps_layout(s, parts, nparts) ||
+-        coli_ps_cost(parts, nparts, state ? P : P / s->B * s->B, state ? state_bytes : 0) > s->budget) {
++        ram_cost > s->budget) {
+         if (state && state_free) state_free(state);
+         return 0;
+     }
+@@ -366,6 +434,7 @@ static inline int coli_ps_save(ColiPrefixStore *s, const int *ids, int P, const
+         uint64_t k = coli_ps_key(key, tk, B);
+         if (cur >= 0) s->blk[cur].refs++;   /* held while the new block is made: the room may evict leaves */
+         ok = coli_ps_room(s, bb + (size_t)B * sizeof(int), &avail_mb);
++        while (ok && s->dir[0] && s->disk_budget && s->disk_bytes + bb > s->disk_budget && coli_ps_evict_one(s)) {}
+         if (cur >= 0) s->blk[cur].refs--;
+         if (!ok) break;
+         int b;
+@@ -386,6 +455,10 @@ static inline int coli_ps_save(ColiPrefixStore *s, const int *ids, int P, const
+         memcpy(x->tok, tk, (size_t)B * sizeof(int));
+         coli_ps_rows(parts, nparts, d * B, B, (char *)x->rows, 1);
+         x->parent = cur; x->key = k; x->bytes = bb + (size_t)B * sizeof(int); x->live = 1; x->used = s->tick;
++        if (s->dir[0]) {   /* tiered memory: the rows go to the SSD, RAM keeps the tokens */
++            char pth[1100]; coli_ps_blk_path(s, x, b, pth, sizeof pth);
++            if (coli_ps_disk_write(s, pth, x->rows, bb)) { free(x->rows); x->rows = NULL; x->on_disk = 1; x->bytes = (size_t)B * sizeof(int); s->disk_bytes += bb; }
++        }
+         if (cur >= 0) s->blk[cur].refs++;
+         s->bytes += x->bytes; s->blocks_new++; added++;
+         coli_ps_ht_put(s, k, b);
+@@ -451,6 +524,14 @@ static inline void coli_ps_init_env(ColiPrefixStore *s, int off, double avail_mb
+     }
+     int B = bk && atoi(bk) >= 16 ? atoi(bk) : 256;
+     coli_ps_init(s, B, budget);
++    const char *dir = getenv("COLI_PREFIX_STORE_DIR");
++    if (s->on && dir && *dir) {
++        mkdir(dir, 0755);
++        snprintf(s->dir, sizeof s->dir, "%s", dir);
++        const char *dm = getenv("COLI_PREFIX_STORE_DISK_MB");
++        s->disk_budget = (unsigned long long)(dm && *dm ? atoll(dm) : 8192) << 20;
++        fprintf(stderr, "[PREFIX] tiered: block rows live on the SSD in %s (RAM keeps tokens only)\n", s->dir);
++    }
+     if (s->on)
+         fprintf(stderr, "[PREFIX] store: up to %zu MiB of the prompts read, kept by content for any later request "
+                         "(blocks of %d tokens; COLI_PREFIX_STORE=0 off)\n", budget >> 20, B);
+@@ -492,6 +573,9 @@ static inline void coli_ps_report(const ColiPrefixStore *s) {
+     fprintf(stderr, "[PREFIX] store: %llu lookups, %llu from the store (%llu prompt tokens not read again); %.1f MiB in %d blocks "
+                     "and %d checkpoints, %llu evicted\n", s->lookups, s->hits, s->hit_tokens,
+             s->bytes / 1048576.0, coli_ps_live_blocks(s), coli_ps_live_ckpts(s), s->evicted);
++    if (s->dir[0])
++        fprintf(stderr, "[PREFIX] SSD: %.1f MiB written in %.2f s, %.1f MiB read back (%llu blocks) in %.2f s\n",
++                s->ssd_w_bytes / 1048576.0, s->ssd_w_s, s->ssd_r_bytes / 1048576.0, s->ssd_blocks_read, s->ssd_r_s);
+ }
+ 
+ #endif /* COLI_PREFIX_STORE_H */
+diff --git a/c/qwen36.c b/c/qwen36.c
+index 8cd846f..f03819e 100644
+--- a/c/qwen36.c
++++ b/c/qwen36.c
+@@ -1611,6 +1611,40 @@ static inline int q36_kv16(void) {
+ }
+ static inline size_t q36_kv_es(void) { return q36_kv16() ? sizeof(uint16_t) : sizeof(float); }
+ static inline void *q36_kv_ptr(void *base, int64_t idx) { return (char *)base + idx * (int64_t)q36_kv_es(); }
++/* Tiered memory, COLI_RELEASE_KV=1: the slot's K/V arrays are anonymous mappings, so that after a
++ * turn (its rows saved by the prefix store, on the SSD with COLI_PREFIX_STORE_DIR) they can be
++ * unmapped and mapped again empty: the physical memory goes back to the system and the process
++ * footprint drops for real. The next request that needs the conversation takes its rows back from
++ * the store. Unset: plain malloc/free as before. */
++#include <sys/mman.h>
++typedef struct { void *p; size_t n; } Q36KvMap;
++static Q36KvMap g_q36_kvmap[1024]; static int g_q36_kvmap_n;
++static int q36_release_on(void) { static int v = -1; if (v < 0) { const char *e = getenv("COLI_RELEASE_KV"); v = e && *e == '1'; } return v; }
++static void *q36_kv_alloc(size_t n) {
++    if (!q36_release_on()) return malloc(n);
++    void *p = mmap(NULL, n, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++    if (p == MAP_FAILED) return NULL;
++    for (int i = 0; i < g_q36_kvmap_n; i++) if (!g_q36_kvmap[i].p) { g_q36_kvmap[i].p = p; g_q36_kvmap[i].n = n; return p; }
++    if (g_q36_kvmap_n < 1024) { g_q36_kvmap[g_q36_kvmap_n].p = p; g_q36_kvmap[g_q36_kvmap_n++].n = n; return p; }
++    munmap(p, n); return malloc(n);
++}
++static void q36_kv_free(void *p) {
++    if (!p) return;
++    for (int i = 0; i < g_q36_kvmap_n; i++) if (g_q36_kvmap[i].p == p) { munmap(p, g_q36_kvmap[i].n); g_q36_kvmap[i].p = NULL; return; }
++    free(p);
++}
++/* the same array, its pages given back: unmapped and mapped again empty (same size, new address) */
++static void *q36_kv_renew(void *p) {
++    for (int i = 0; i < g_q36_kvmap_n; i++) if (g_q36_kvmap[i].p == p) {
++        size_t n = g_q36_kvmap[i].n;
++        munmap(p, n);
++        void *q = mmap(NULL, n, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
++        if (q == MAP_FAILED) { fprintf(stderr, "[RELEASE] mmap failed\n"); exit(1); }
++        g_q36_kvmap[i].p = q;
++        return q;
++    }
++    return p;
++}
+ static inline void q36_kv_put(void *base, int64_t idx, const float *src, int64_t n) {
+     if (q36_kv16()) kv16_pack((uint16_t *)base + idx, src, n);
+     else memcpy((float *)base + idx, src, (size_t)n * sizeof(float));
+@@ -8841,6 +8875,22 @@ static void q36_ps_save(Model *m, const int *ids, int P, int with_state) {
+     coli_ps_save(&g_q36_ps, ids, P, parts, np, st, sb, q36_ps_state_free, compat_mem_available_gb() * 1024.0);
+     free(parts);
+ }
++
++/* Tiered memory: after a turn the store holds the conversation's rows (on the SSD with
++ * COLI_PREFIX_STORE_DIR); the slot gives its K/V pages back and forgets what it held, so between
++ * requests the process keeps no conversation in RAM. The next request takes the rows it needs
++ * back from the store, which reads them from the SSD. */
++static void q36_release_slot(Model *m) {
++    if (!q36_release_on() || !m->K) return;
++    const Cfg *c = &m->c;
++    double mib = 0;
++    for (int i = 0; i < c->n_layers; i++) if (m->K[i]) {
++        mib += 2.0 * (double)m->kv_len * c->kv_heads * c->k_head_dim * (double)q36_kv_es() / 1048576.0;
++        m->K[i] = q36_kv_renew(m->K[i]); m->V[i] = q36_kv_renew(m->V[i]);
++    }
++    fprintf(stderr, "[RELEASE] slot KV of %d positions given back (%.1f MiB); rows kept by the prefix store\n", m->kv_len, mib);
++    m->kv_len = 0; m->kvp.len = 0; m->kvp.tainted = 0;
++}
+ /* The deepest prefix the store holds of ids[0, np), when it reaches past `held` positions: its rows
+  * and state put back, the record and the chains told. The positions now held; 0 when nothing. */
+ static int q36_ps_take(Model *m, const int *ids, int np, int held) {
+@@ -9092,8 +9142,8 @@ static void ensure_kv(Model *m){
+                 continue;
+             }
+             int rows = win ? ring : m->max_t, ostride = old_ring && c->win_layer && c->win_layer[i] ? old_ring : old_stride;
+-            m->K[i] = malloc((size_t)c->kv_heads * rows * kvd * es);
+-            m->V[i] = malloc((size_t)c->kv_heads * rows * kvd * es);
++            m->K[i] = q36_kv_alloc((size_t)c->kv_heads * rows * kvd * es);
++            m->V[i] = q36_kv_alloc((size_t)c->kv_heads * rows * kvd * es);
+             if (!m->K[i] || !m->V[i]) { fprintf(stderr, "OOM KV cache, layer %d\n", i); exit(1); }
+             if (keep > 0 && oldK && oldK[i] && oldV[i])
+                 for (int h = 0; h < c->kv_heads; h++){
+@@ -9121,7 +9171,7 @@ static void ensure_kv(Model *m){
+                 q36_kv16() ? " (half of float32; Q36_KV=f32 keeps float32)" : "");
+     }
+     if (oldK){
+-        for (int i = 0; i < c->n_layers; i++){ if (oldK[i]) free(oldK[i]); if (oldV[i]) free(oldV[i]); }
++        for (int i = 0; i < c->n_layers; i++){ q36_kv_free(oldK[i]); q36_kv_free(oldV[i]); }
+         free(oldK); free(oldV);
+     }
+     /* Attention scores: one row per thread, indexed by absolute position, so
+@@ -10420,6 +10470,7 @@ static void serve_one_turn(Model *m, ServeReq *q){
+         const char *mn = getenv("COLI_PARK_MIN");
+         const int least = mn && atoi(mn) > 0 ? atoi(mn) : Q36_PARK_MIN;
+         if (m->kv_len >= least && m->kvp.len == m->kv_len) q36_ps_save(m, m->kvp.fed, m->kv_len, 1);
++        q36_release_slot(m);
+     }
+     {char scope[96]; snprintf(scope, sizeof scope, "turn %s", q->id); q36_spec_report(&spec, scope);}
+     q36_spec_free(&spec);
+@@ -10851,6 +10902,7 @@ static void q36_mux_finish(Model *m, Q36MuxReq *r){
+     const char *mn = getenv("COLI_PARK_MIN");
+     const int least = mn && atoi(mn) > 0 ? atoi(mn) : Q36_PARK_MIN;
+     if (m->kv_len >= least && m->kvp.len == m->kv_len) q36_ps_save(m, m->kvp.fed, m->kv_len, 1);
++    q36_release_slot(m);
+ }
+ 
+ /* The next token of an active request, as serve_one's loop picks and sends it: 1
