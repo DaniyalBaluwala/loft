@@ -92,7 +92,11 @@ class ProxyLoft:
                  neighbours=True, checker=None, passthrough_tokens=0, vocab_size=150000):
         self.be = backend
         if tokenizer:
-            from transformers import AutoTokenizer
+            try:
+                from transformers import AutoTokenizer
+            except ImportError:
+                raise SystemExit("loft: --tokenizer needs the tokenizer extra: pip install 'loft-llm[tokenizer]' "
+                                 "(or leave out --tokenizer: Loft then splits text itself)")
             self.tok = AutoTokenizer.from_pretrained(tokenizer)
             self._enc = lambda t: self.tok(t, add_special_tokens=False)["input_ids"]
         else:

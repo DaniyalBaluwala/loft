@@ -174,6 +174,7 @@ def main():
     p[0].add_argument("--max-tokens", type=int, default=64)
     c.add_argument("--max-tokens", type=int, default=1024)
     c.add_argument("--temperature", type=float, default=0.0)
+    c.add_argument("--no-logo", action="store_true", help="don't show the logo at start")
 
     s = sub.add_parser("serve", help="run an Ollama-compatible server for apps")
     _add_model_args(s)

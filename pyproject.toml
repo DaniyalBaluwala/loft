@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "loft-llm"
-version = "0.1.0"
+version = "0.2.0"
 description = "Tiered chat memory for local LLMs: the chat lives on the SSD, RAM stays flat as chats grow"
 readme = "README.md"
 license = {text = "AGPL-3.0-or-later"}
@@ -22,4 +22,4 @@ loft = "loft.cli:main"
 packages = ["loft"]
 
 [tool.setuptools.package-data]
-loft = ["checker_default.json"]
+loft = ["checker_default.json", "logo.txt"]

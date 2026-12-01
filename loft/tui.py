@@ -82,7 +82,15 @@ class ChatUI:
         self.eng.append(self.cid, self.eng.encode(text), text=text)
 
     # ---------------------------------------------------------------- UI
+    def logo(self):
+        """The Loft logo, on terminals wide enough for it (skip with --no-logo)."""
+        if getattr(self.a, "no_logo", False) or self.con.width < 70:
+            return
+        art = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.txt")).read().rstrip("\n")
+        self.con.print(Text(art, style=AQUA))  # Text, not markup: the art contains [ ] characters
+
     def banner(self):
+        self.logo()
         t = Text()
         t.append("◆ Loft", style=f"bold {AQUA}")
         t.append("  chat memory on the SSD, not in RAM\n\n", style=DIM)

@@ -20,6 +20,14 @@ loft serve --ollama qwen3:8b        # Loft listens on :11435 and uses your Ollam
 curl localhost:11435/api/generate -d '{"prompt": "<your long chat>... Question: ...", "stream": false}'
 ```
 
+**Or the easy way: just chat in your terminal.** No server, no second terminal:
+
+```bash
+loft                       # chat with your local Ollama model, Loft memory underneath
+loft chat notes.txt        # start the chat with a long file loaded
+loft ask notes.txt "What is the vault password?" --compare   # one answer, plus stock Ollama side by side
+```
+
 ---
 
 ## Results
@@ -135,10 +143,85 @@ Ollama API**, with **measured** process memory on a laptop.
 
 ---
 
+## Terminal chat (the easy way)
+
+Type `loft` and you're in a chat, like Claude Code's CLI. Loft picks your first **local** Ollama
+model (cloud models are skipped, so nothing leaves your machine). Every turn, and every file you load,
+becomes one long conversation that Loft keeps on the SSD.
+
+```
++==================================================================+
+|                     _.-''''''''''-._                             |
+|                  .-'                '-.                          |
+|                .'    ~~         ~~     '.                        |
+|               /                          \                       |
+|              |      _.---.    .---._      |                      |
+|         @@@@@|   __/  ___ \__/ ___  \__   |@@@@@                 |
+|        @@&@@@|==|    / o \    / o \    |==|@@@&@@                |
+|        @@@@&@|  |    \___/ __ \___/    |  |@&@@@@                |
+|         @@&@@ \  '-.____.-/  \-.____.-'  / @@&@@                 |
+|          @@@@  |         (  ..  )        |  @@@@                 |
+|                |\      __ '----' __      /|                      |
+|               @|@\  .-~~~~~~~~~~~~~~-.  /@|@                     |
+|             @@&@@@@\'~~~~~~~~~~~~~~~~'/@@@@&@@                   |
+|            @@@&@@@@@@&&@@@@&@@@@&&@@@@@@&@@@@@                   |
+|           @&@@@1@@&@@0@@@&@@1@@@&@@@0@@&@@1@@@&                  |
+|           @@@0@@&@@@1@@&@@@0@@@&@@1@@@&@@0@@@@@                  |
+|            @&@@@@1@@&@@@0@@@&@@1@@@&@@0@@@&@@@                   |
+|             @@@&@@@@0@@&@@@1@@@&@@0@@@&@@@@@@                    |
+|               @@&@@@@1@@@&@@0@@@&@@1@@@&@@@                      |
+|                 @@@&@@@@0@@&@@@1@@@&@@@@@                        |
+|                    @@@&@@@@@&@@@@@&@@@@                          |
+|                        @@@&@@@@@&@@                              |
+|                           @@@&@@                                 |
+|                     _______|__|_______                           |
+|                    /  S O K R A T E S \                          |
+|                   /____________________\                         |
+|                                                                  |
+|        "I know that I know nothing."  -- root@agora:~$ _         |
+|                                                                  |
+|    /\/\/\/\/\/\/\/\/\/\/\/\                                      |
+|   |                        |            (  )  (   )  )           |
+|   |  >_ CHIPS.EXE          |             ) (   )  (  (           |
+|   |  [ spicy_payload ]     |             ( )  (    ) )           |
+|   |                        |           _______________           |
+|   |     .~~~.  .~~~~.      |          <_______________> ___      |
+|   |   .~~~~~~.~~~~~~~~.    |          |               |/ _ \     |
+|   |  (~~~~~~~~~~~~~~~~~)   |          |   $ sudo      | | | |    |
+|   |   '~~~~~~~~~~~~~~~'    |          |     brew      |_| | |    |
+|   |                        |          |   --strong    |\___/     |
+|   |  crunch_lvl: 1337      |          |               |          |
+|   |  status: ROOTED        |           \_____________/           |
+|    \/\/\/\/\/\/\/\/\/\/\/\/          \___________________/       |
+|                                                                  |
+|          >> the unexamined code is not worth running <<          |
++==================================================================+
+```
+
+```
+› /load notes.txt
+  ✓ loaded notes.txt: 11,100 tokens in 0.0s, now on the SSD
+› What is the vault password?
+◆ The vault password is Blue-Falcon-42.
+  ⚡ 3.5s · model read 791 of 11,213 tokens · chat in RAM 554 KB · full KV would be 1.2 GB · pulled 8 chunks from SSD
+```
+
+| Command | What it does |
+|---|---|
+| `/load file.txt` | add a file to the conversation (stored on the SSD) |
+| `/stats` | what Loft keeps in RAM vs on the SSD |
+| `/compare` | also ask stock Ollama with the whole conversation, and show its answer and time |
+| `/model NAME`, `/models` | switch or list models (cloud models are flagged) |
+| `/clear`, `/save FILE`, `/exit` | new conversation, save it, quit (or Ctrl+D) |
+
+The chat keeps the last 512 tokens in RAM so follow-ups work, and conversations under 2,048 tokens are
+sent whole (exactly like plain Ollama). Use a chat/instruct model (e.g. `ollama pull qwen3:4b`) for
+an assistant; base models just continue text. `--no-logo` hides the logo.
+
 ## Usage
 
 ```bash
-# Proxy mode: in front of a server you already run
+# Server for apps (Ollama-compatible API on :11435). Proxy mode: in front of a server you already run
 loft serve --ollama llama3.1:8b                       # Ollama
 loft serve --openai my-model --backend-url http://127.0.0.1:8080   # llama.cpp / LM Studio / vLLM / Colibri
 #   --ctx 4096         context the backend runs with (sets its RAM)
