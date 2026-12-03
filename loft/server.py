@@ -47,7 +47,7 @@ class App:
             self.stats["stored_tokens"] += len(ids)
         return s
 
-    def generate(self, prompt, opts, conversation=None):
+    def generate(self, prompt, opts, conversation=None, context=None):
         n_pred = int(opts.get("num_predict", 256))
         stop = opts.get("stop")
         stop = [stop] if isinstance(stop, str) else stop
@@ -79,7 +79,8 @@ class App:
             if s is None:  # nothing to remember: plain generation
                 s, _ = self.e.ingest(hashlib.sha256(question.encode()).hexdigest()[:16], q[:1], text="")
                 q = q[1:] or q
-            text, info = self.e.answer(s.chat_id, q, max_new=n_pred, stop=stop, temperature=temp)
+            kw = {"context": context} if context else {}
+            text, info = self.e.answer(s.chat_id, q, max_new=n_pred, stop=stop, temperature=temp, **kw)
             self.stats[info["mode"]] = self.stats.get(info["mode"], 0) + 1
         self.stats["requests"] += 1
         info["resident_bytes"] = self.e.resident_bytes(s) if s else {}
@@ -159,8 +160,11 @@ def make_handler(app):
             t0 = time.perf_counter_ns()
             with LOCK:
                 if p.startswith("/api/chat"):
-                    conv, q = app.chat_split(body.get("messages") or [])
-                    text, info = app.generate(q, opts, conversation=conv)
+                    msgs = body.get("messages") or []
+                    conv, q = app.chat_split(msgs)
+                    # the previous user message helps vague follow-ups find what they refer to
+                    prev = next((m.get("content", "") for m in reversed(msgs[:-1]) if m.get("role") == "user"), "")
+                    text, info = app.generate(q, opts, conversation=conv, context=prev)
                 else:
                     text, info = app.generate(body.get("prompt", ""), opts)
             base = {"model": e.name, "created_at": _now()}

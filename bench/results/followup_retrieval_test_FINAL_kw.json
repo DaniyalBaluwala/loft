@@ -1,0 +1,1102 @@
+{
+ "args": {
+  "cmd": "retrieval",
+  "split": "test",
+  "label": "FINAL_kw",
+  "kinds": "",
+  "recent": 512,
+  "budget": 1536,
+  "passthrough": 2048,
+  "engine_kw": "",
+  "dense_context": null,
+  "neighbours": "",
+  "old": false,
+  "context": false,
+  "ollama": "qwen3-1.7b-base-f16",
+  "url": "http://127.0.0.1:11434",
+  "ctx": 4096,
+  "max_tokens": 24
+ },
+ "rows": [
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2091,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "puppy",
+   "depth": 0.498
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2092,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "puppy",
+   "depth": 0.498
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2081,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "puppy",
+   "depth": 0.498
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2093,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "codename",
+   "depth": 0.41
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2092,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "codename",
+   "depth": 0.41
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2081,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "codename",
+   "depth": 0.41
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2090,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "novel",
+   "depth": 0.179
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2092,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "novel",
+   "depth": 0.179
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2079,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "novel",
+   "depth": 0.179
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2091,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "dentist",
+   "depth": 0.748
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2093,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "dentist",
+   "depth": 0.748
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2081,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "dentist",
+   "depth": 0.748
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2090,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "physio",
+   "depth": 0.082
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2093,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "physio",
+   "depth": 0.082
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2078,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "physio",
+   "depth": 0.082
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2095,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "parking",
+   "depth": 0.303
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2091,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "parking",
+   "depth": 0.303
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2078,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "parking",
+   "depth": 0.303
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2091,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "wifi",
+   "depth": 0.637
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2096,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "wifi",
+   "depth": 0.637
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2076,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "wifi",
+   "depth": 0.637
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2093,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "plants",
+   "depth": 0.371
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2094,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "plants",
+   "depth": 0.371
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2080,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "plants",
+   "depth": 0.371
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2090,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "review",
+   "depth": 0.049
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2093,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "review",
+   "depth": 0.049
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2079,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "review",
+   "depth": 0.049
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2090,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "plate",
+   "depth": 0.713
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2093,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "plate",
+   "depth": 0.713
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2080,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "plate",
+   "depth": 0.713
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2092,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "staging",
+   "depth": 0.214
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2091,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "staging",
+   "depth": 0.214
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2078,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "staging",
+   "depth": 0.214
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2090,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "landlord",
+   "depth": 0.336
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2090,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "landlord",
+   "depth": 0.336
+  },
+  {
+   "ok": false,
+   "distractor_only": true,
+   "prompt_tokens": 2084,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "landlord",
+   "depth": 0.336
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2092,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "crash",
+   "depth": 0.162
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2089,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "crash",
+   "depth": 0.162
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2079,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "crash",
+   "depth": 0.162
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2093,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "hotel",
+   "depth": 0.163
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2096,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "hotel",
+   "depth": 0.163
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2079,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "hotel",
+   "depth": 0.163
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2095,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "gift",
+   "depth": 0.786
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2092,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "gift",
+   "depth": 0.786
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2080,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "gift",
+   "depth": 0.786
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2090,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "allergy",
+   "depth": 0.684
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2089,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "allergy",
+   "depth": 0.684
+  },
+  {
+   "ok": false,
+   "distractor_only": true,
+   "prompt_tokens": 2080,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "allergy",
+   "depth": 0.684
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2090,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "locker",
+   "depth": 0.838
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2094,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "locker",
+   "depth": 0.838
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2079,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "locker",
+   "depth": 0.838
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2091,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "direct",
+   "key": "flight",
+   "depth": 0.691
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2093,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "paraphrase",
+   "key": "flight",
+   "depth": 0.691
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2080,
+   "chat": "test-0",
+   "n_tokens": 32923,
+   "kind": "followup",
+   "key": "flight",
+   "depth": 0.691
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2087,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "gift",
+   "depth": 0.446
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2084,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "gift",
+   "depth": 0.446
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2072,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "gift",
+   "depth": 0.446
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2082,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "physio",
+   "depth": 0.408
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2085,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "physio",
+   "depth": 0.408
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2070,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "physio",
+   "depth": 0.408
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2085,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "codename",
+   "depth": 0.223
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2084,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "codename",
+   "depth": 0.223
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2073,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "codename",
+   "depth": 0.223
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2083,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "puppy",
+   "depth": 0.843
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2084,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "puppy",
+   "depth": 0.843
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2073,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "puppy",
+   "depth": 0.843
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2083,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "dentist",
+   "depth": 0.061
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2085,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "dentist",
+   "depth": 0.061
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2073,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "dentist",
+   "depth": 0.061
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2082,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "novel",
+   "depth": 0.674
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2084,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "novel",
+   "depth": 0.674
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2071,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "novel",
+   "depth": 0.674
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2082,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "allergy",
+   "depth": 0.387
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2081,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "allergy",
+   "depth": 0.387
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2072,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "allergy",
+   "depth": 0.387
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2083,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "wifi",
+   "depth": 0.323
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2088,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "wifi",
+   "depth": 0.323
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2072,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "wifi",
+   "depth": 0.323
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2087,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "parking",
+   "depth": 0.489
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2083,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "parking",
+   "depth": 0.489
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2070,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "parking",
+   "depth": 0.489
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2082,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "review",
+   "depth": 0.668
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2085,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "review",
+   "depth": 0.668
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2071,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "review",
+   "depth": 0.668
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2083,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "flight",
+   "depth": 0.25
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2085,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "flight",
+   "depth": 0.25
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2072,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "flight",
+   "depth": 0.25
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2085,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "plants",
+   "depth": 0.392
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2086,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "plants",
+   "depth": 0.392
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2072,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "plants",
+   "depth": 0.392
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2082,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "landlord",
+   "depth": 0.305
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2082,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "landlord",
+   "depth": 0.305
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2076,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "landlord",
+   "depth": 0.305
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2082,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "plate",
+   "depth": 0.412
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2085,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "plate",
+   "depth": 0.412
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2072,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "plate",
+   "depth": 0.412
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2082,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "locker",
+   "depth": 0.24
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2086,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "locker",
+   "depth": 0.24
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2071,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "locker",
+   "depth": 0.24
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2084,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "crash",
+   "depth": 0.366
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2081,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "crash",
+   "depth": 0.366
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2071,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "crash",
+   "depth": 0.366
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2084,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "staging",
+   "depth": 0.333
+  },
+  {
+   "ok": false,
+   "distractor_only": false,
+   "prompt_tokens": 2083,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "staging",
+   "depth": 0.333
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2070,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "staging",
+   "depth": 0.333
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2085,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "direct",
+   "key": "hotel",
+   "depth": 0.392
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2088,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "paraphrase",
+   "key": "hotel",
+   "depth": 0.392
+  },
+  {
+   "ok": true,
+   "distractor_only": false,
+   "prompt_tokens": 2071,
+   "chat": "test-1",
+   "n_tokens": 123507,
+   "kind": "followup",
+   "key": "hotel",
+   "depth": 0.392
+  }
+ ]
+}

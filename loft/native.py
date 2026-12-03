@@ -20,6 +20,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
 
 from .checker import Checker, features
 from .index import ChatIndex
+from .loops import stop_loop
 from .scheduler import SSDScheduler
 from .store import KVStore
 
@@ -54,7 +55,8 @@ class Session:
 
 class NativeLoft:
     def __init__(self, model, store_root="~/.loft/kv", device=None, dtype=None, sink=4, recent=28, budget=256,
-                 chunk=32, prefill_window=512, neighbours=True, reload_tau=None, checker=None, keep_kv_on_ssd=True):
+                 chunk=32, prefill_window=512, neighbours=True, reload_tau=None, checker=None, keep_kv_on_ssd=True,
+                 always_fetch=False, repeat_penalty=None, embed=None, embed_url="http://127.0.0.1:11434", context_tokens=0, context_weight=0.5):
         self.dev = device or default_device()
         dtype = dtype or (torch.bfloat16 if self.dev in ("cuda", "mps") else torch.float32)
         self.tok = AutoTokenizer.from_pretrained(model)
@@ -72,6 +74,12 @@ class NativeLoft:
                              torch.tensor([], dtype=dtype).element_size(), chunk)
         self.sched = SSDScheduler(workers=4)
         self.checker = checker or Checker.load()
+        self.always_fetch, self.repeat_penalty = always_fetch, repeat_penalty
+        self.context_tokens, self.context_weight = context_tokens, context_weight
+        self.embedder = None
+        if embed:
+            from .index import Embedder
+            self.embedder = Embedder(embed, embed_url)
         self.sessions = {}
         self.weight_bytes = sum(p.numel() * p.element_size() for p in self.model.parameters())
 
@@ -109,7 +117,7 @@ class NativeLoft:
                        logits_to_keep=1)
             if self.keep_kv:
                 self.store.write(chat_id, [(k[:, :, a:b], v[:, :, a:b]) for k, v in _layers(cache)], start_token=a)
-        s.index = ChatIndex(ids, self.store.chunk, self.tok.decode)
+        s.index = ChatIndex(ids, self.store.chunk, self.tok.decode, self.embedder)
         kv = _layers(cache)
         tail = max(0, len(ids) - self.recent_n)
         tail -= tail % self.store.chunk
@@ -147,6 +155,10 @@ class NativeLoft:
         cache, gen, conf = out.past_key_values, [], 1.0
         lg = out.logits[0, -1].float()
         for i in range(max_new):
+            if self.repeat_penalty and gen:  # same rule as llama.cpp / Ollama repeat_penalty over the last 256 tokens
+                idx = torch.tensor(sorted(set(gen[-256:])), device=lg.device)
+                v = lg[idx]
+                lg[idx] = torch.where(v > 0, v / self.repeat_penalty, v * self.repeat_penalty)
             p = lg.softmax(-1)
             if temperature and temperature > 0:
                 nxt = int(torch.multinomial((lg / temperature).softmax(-1), 1))
@@ -156,17 +168,25 @@ class NativeLoft:
             text = self.tok.decode(gen, skip_special_tokens=True)
             if (stop and any(x in text for x in stop)) or nxt == self.tok.eos_token_id:
                 break
+            if i % 8 == 7 and stop_loop(text) is not None:
+                break
             conf = min(conf, float(p[nxt]))
             o = self._fwd([nxt], cache, pos0 + i, cpos0 + i)
             cache, lg = o.past_key_values, o.logits[0, -1].float()
         text = self.tok.decode(gen, skip_special_tokens=True)
         for x in stop or []:
             text = text.split(x)[0]
-        return text, conf
+        return stop_loop(text) or text, conf
 
     # ------------------------------------------------------------------ answer
     @torch.no_grad()
-    def answer(self, chat_id, q_ids, max_new=64, stop=None, temperature=0.0):
+    def query(self, s, q_text, context=None):
+        """The question, plus (lower weight) the end of the chat before it, so vague follow-ups still match."""
+        if context is None:
+            context = self.tok.decode(s.ids[-self.context_tokens:]) if self.context_tokens else ""
+        return [(q_text, 1.0)] + ([(context, self.context_weight)] if context and context.strip() else [])
+
+    def answer(self, chat_id, q_ids, max_new=64, stop=None, temperature=0.0, context=None):
         s = self.sessions[chat_id]
         t0 = time.perf_counter()
         exclude = set(range(s.recent_start // self.store.chunk, math.ceil(s.n / self.store.chunk)))
@@ -175,14 +195,14 @@ class NativeLoft:
         probs = cheap.logits[0, -1].float().softmax(-1)
         ent = float(-(probs * probs.clamp_min(1e-12).log()).sum())
         f = features(s.index, q_ids, probs.topk(64).values.tolist(), self.vocab, exclude, entropy=ent)
-        fetch = self.checker.fetch(f)
+        fetch = self.always_fetch or self.checker.fetch(f)
         info = {"mode": "fetch" if fetch else "cheap", "p_fetch": self.checker.p_fetch(f), "chunks": 0}
         if not fetch:
             text, conf = self._generate(cheap, s.n + len(q_ids), m + len(q_ids), max_new, stop, temperature)
         else:
             del cheap, cache
             q_text = self.tok.decode(q_ids)
-            pick = s.index.pick(q_text, exclude, self.budget, self.neighbours)
+            pick = s.index.pick(self.query(s, q_text, context), exclude, self.budget, self.neighbours)
             ids = s.index.ids
             body = []
             for c in pick:
@@ -223,7 +243,7 @@ class NativeLoft:
             self.store.write(chat_id, tail, start_token=s.recent_start)
         s.ids += list(new_ids)
         s.text += text
-        s.index = ChatIndex(s.ids, self.store.chunk, self.tok.decode)
+        s.index.extend(new_ids)
         keep = max(s.recent_start, s.n - self.recent_n)
         keep -= keep % self.store.chunk
         off = keep - s.recent_start

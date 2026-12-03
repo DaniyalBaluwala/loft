@@ -43,7 +43,8 @@ def _local_ollama_model(url):
         tags = json.load(urllib.request.urlopen(url + "/api/tags", timeout=5)).get("models", [])
     except Exception:
         _die(f"can't reach Ollama at {url}. Start the Ollama app (or `ollama serve`), or use --hf MODEL.")
-    local = [m["name"] for m in tags if "cloud" not in m["name"] and m.get("remote_host") is None and m.get("size", 1) > 0]
+    local = [m["name"] for m in tags if "cloud" not in m["name"] and m.get("remote_host") is None and m.get("size", 1) > 0
+             and "embed" not in m["name"] and ((m.get("details") or {}).get("family") or "").lower() not in ("bert", "nomic-bert")]
     if not local:
         _die("no local model in Ollama. Pull one first, e.g. `ollama pull qwen3:4b`.")
     return local[0]
@@ -61,25 +62,63 @@ def _add_model_args(p, required=False, chat=False):
     p.add_argument("--store", default="~/.loft", help="where chats are kept on disk")
     # chat keeps more of the recent turns and leaves short conversations untouched; ask/serve use the benchmarked settings
     p.add_argument("--recent", type=int, default=512 if chat else 28, help="tokens at the end of the chat always kept in RAM")
-    p.add_argument("--budget", type=int, default=256, help="tokens of the chat brought back per question")
+    p.add_argument("--budget", type=int, default=1536 if chat else 256, help="tokens of the chat brought back per question")
+    p.add_argument("--embed", default="auto" if chat else "none", metavar="MODEL",
+                   help="local Ollama embedding model to also search the chat by meaning, e.g. nomic-embed-text "
+                        "(auto = use one if installed, none = keywords only)")
+    p.add_argument("--fetch", choices=["auto", "always"], default="always" if chat else "auto",
+                   help="always bring back matching parts of the chat, or let the checker decide (auto)")
+    p.add_argument("--repeat-penalty", type=float, default=1.1 if chat else None,
+                   help="discourage the model from repeating itself (1.0 = off)")
     p.add_argument("--passthrough", type=int, default=2048 if chat else 0,
                    help="chats up to N tokens are sent unchanged (0 = always tier)")
     p.add_argument("--reload-tau", type=float, default=None, help="native mode: full KV reload when answer confidence < tau")
 
 
+def _embed_model(a):
+    """--embed: a model name, none, or auto (the first embedding model installed in the local Ollama, if any)."""
+    e = (getattr(a, "embed", None) or "none").strip()
+    if e.lower() in ("none", "off", "0", ""):
+        return None
+    url = (a.backend_url if a.ollama and a.backend_url else None) or OLLAMA
+    try:
+        tags = json.load(urllib.request.urlopen(url + "/api/tags", timeout=5)).get("models", [])
+    except Exception:
+        return None if e == "auto" else _die(f"--embed {e}: can't reach Ollama at {url}")
+    names = [m["name"] for m in tags]
+    if e != "auto":
+        if not any(n == e or n.split(":")[0] == e for n in names):
+            _die(f"embedding model {e} isn't in Ollama. Get it with: ollama pull {e}")
+        return e
+    fam = lambda m: ((m.get("details") or {}).get("family") or "").lower()
+    for m in tags:
+        n = m["name"].lower()
+        if "cloud" not in n and ("embed" in n or "minilm" in n or "bge" in n or fam(m) in ("bert", "nomic-bert")):
+            return m["name"]
+    return None
+
+
 def _engine(a):
+    if getattr(a, "budget", None) and getattr(a, "max_tokens", None) and a.cmd == "chat":
+        # keep the whole prompt + reply inside the backend's context window
+        a.budget = max(256, min(a.budget, a.ctx - a.recent - a.max_tokens - 256))
+    a.embed_model = _embed_model(a)
+    common = dict(recent=a.recent, budget=a.budget, always_fetch=a.fetch == "always", embed=a.embed_model,
+                  context_tokens=48 if a.cmd == "chat" else 0,
+                  repeat_penalty=a.repeat_penalty if a.repeat_penalty and a.repeat_penalty != 1.0 else None)
     if a.hf:
         from .native import NativeLoft
         print(f"loading {a.hf} ...", file=sys.stderr, flush=True)
-        return NativeLoft(a.hf, store_root=a.store + "/kv", device=a.device, recent=a.recent, budget=a.budget,
-                          reload_tau=a.reload_tau)
+        return NativeLoft(a.hf, store_root=a.store + "/kv", device=a.device, reload_tau=a.reload_tau,
+                          embed_url=OLLAMA, **common)
     from .proxy import Backend, ProxyLoft
     kind = "openai" if a.openai else "ollama"
     url = a.backend_url or (OLLAMA if kind == "ollama" else "http://127.0.0.1:8000")
     model = a.openai or a.ollama or _local_ollama_model(url)
     a.ollama = a.ollama or (model if kind == "ollama" else None)
-    return ProxyLoft(Backend(url, model, kind, ctx=a.ctx), tokenizer=a.tokenizer, store_root=a.store + "/text",
-                     recent=a.recent, budget=a.budget, passthrough_tokens=a.passthrough)
+    rp = common.pop("repeat_penalty")
+    return ProxyLoft(Backend(url, model, kind, ctx=a.ctx, repeat_penalty=rp), tokenizer=a.tokenizer,
+                     store_root=a.store + "/text", passthrough_tokens=a.passthrough, **common)
 
 
 def _prompt(q, raw):

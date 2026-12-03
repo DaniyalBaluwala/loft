@@ -100,6 +100,31 @@ can hold a bigger or less-quantized model instead.
 
 ---
 
+### Follow-up questions (v0.3.0)
+
+Users reported that Loft missed a vague follow-up in a long chat and that a small model repeated itself. We built a
+new multi-turn test before changing any code: User/Assistant chats of 33k and 124k tokens with 18 personal details
+each (plus a look-alike detail about someone else), each asked three ways: directly ("What's my dentist's name?"),
+paraphrased with no shared words ("Who looks after my teeth?"), and as a follow-up whose topic is only in the
+previous message ("I need to call my dentist." / "What was their name again?"). All tuning used a separate
+development split; the sealed test split (hashes in `bench/data/`) was run only on the final version.
+
+How often the answer is in the prompt Loft sends the model (108 questions, sealed test):
+
+| | Direct | Paraphrased | Follow-up | Total |
+|---|---|---|---|---|
+| v0.2.0 | 94% | 22% | 61% | 59% |
+| v0.3.0, words only | 94% | 44% | 75% | 71% |
+| v0.3.0, words + meaning (`nomic-embed-text`) | 94% | 89% | 78% | **87%** |
+
+- This measures retrieval, not the final answer. The 1.7B *base* model used here mostly copies the chat's filler
+  replies in a User/Assistant chat, so its end-to-end score is near zero before and after; a chat model is needed
+  for a fair end-to-end test.
+- The original long-chat test is unchanged: 39/48 and 41/48, and retrieval picks exactly the same chunks as v0.2.0
+  on all 48 questions.
+- Meaning search is optional and costs ~1.5 KB of RAM per 32 tokens of chat (about 6 MB at 128k tokens). Without an
+  embedding model Loft searches by words only and RAM is the same as v0.2.0.
+
 ## How it works
 
 ```
@@ -111,6 +136,8 @@ can hold a bigger or less-quantized model instead.
               2. checker      tiny classifier: is that enough? (index match + model uncertainty)
               3. fetch        if not: pull the best-matching chunks (+ the chunk after each) from
                               the SSD, ~256 tokens, and answer from window + chunks + question
+                              (chat: ~1,500 tokens; matched by words, by meaning with a local
+                              embedding model, and by the previous turn for vague follow-ups)
               4. full reload  (native, optional) unsure answer → load the WHOLE stored KV back
                               from the SSD: exactly the same as never having dropped it
 ```
@@ -119,7 +146,10 @@ can hold a bigger or less-quantized model instead.
 |---|---|
 | **Sink + recent window** | The first and last few tokens stay in RAM, so the model keeps its footing. |
 | **SSD tier** | The chat in 32-token chunks on disk, written and read past the OS page cache, so it really leaves RAM. |
-| **Word index** | Per-chunk word and token sets with IDF scoring. About 40 bytes of RAM per chat token. |
+| **Word index** | Per-chunk word and token sets with IDF scoring. About 40 bytes of RAM per chat token. Updated incrementally as the chat grows. |
+| **Meaning search** (optional) | With a local embedding model in Ollama (`ollama pull nomic-embed-text`), each chunk also gets a vector (~1.5 KB, float16), and the word and meaning rankings are fused. Finds "who looks after my teeth?" when the chat said "dentist". Used automatically by the terminal chat if installed. |
+| **Follow-ups** | In conversations (terminal chat, `/api/chat`) the search also uses the most distinctive words of the previous turn, so "what was their name again?" finds what the last message was about. |
+| **Loop guard** | Stops a reply that keeps repeating the same passage; the chat also sets a mild repeat penalty. |
 | **Checker** | Logistic regression on 5 signals available before any disk read. Trained on separate training chats and shipped in `loft/checker_default.json`. On the long test chats it chose to fetch for 100% of questions. |
 | **Full KV reload** | Native mode only: exact recovery from the SSD. Off by default, because tuning on validation chats showed retrieval was more accurate. |
 | **SSD scheduler** | One priority queue for disk reads: chat chunks go ahead of model-weight streaming (for MoE engines such as Colibri). |
@@ -214,8 +244,10 @@ becomes one long conversation that Loft keeps on the SSD.
 | `/model NAME`, `/models` | switch or list models (cloud models are flagged) |
 | `/clear`, `/save FILE`, `/exit` | new conversation, save it, quit (or Ctrl+D) |
 
-The chat keeps the last 512 tokens in RAM so follow-ups work, and conversations under 2,048 tokens are
-sent whole (exactly like plain Ollama). Use a chat/instruct model (e.g. `ollama pull qwen3:4b`) for
+The chat keeps the last 512 tokens in RAM, brings back up to ~1,500 tokens of older conversation per
+message (matched by words, by meaning if an embedding model is installed, and by the previous turn for
+follow-ups), and conversations under 2,048 tokens are sent whole (exactly like plain Ollama).
+For search by meaning: `ollama pull nomic-embed-text` (Loft finds it automatically). Use a chat/instruct model (e.g. `ollama pull qwen3:4b`) for
 an assistant; base models just continue text. `--no-logo` hides the logo.
 
 ## Usage
@@ -227,6 +259,10 @@ loft serve --openai my-model --backend-url http://127.0.0.1:8080   # llama.cpp /
 #   --ctx 4096         context the backend runs with (sets its RAM)
 #   --tokenizer ID     the model's Hugging Face tokenizer (optional)
 #   --passthrough N    chats up to N tokens are sent unchanged
+#   --embed MODEL      also search by meaning with a local embedding model (e.g. nomic-embed-text)
+#   --budget N         tokens of older chat brought back per question (default 256; chat 1536)
+#   --fetch always     skip the checker and always bring back matching parts
+#   --repeat-penalty X discourage repetition (chat default 1.1)
 
 # Native mode: Loft runs the model, full KV cache on the SSD (CUDA / Apple Silicon / CPU)
 pip install "loft-llm[native] @ git+https://github.com/DaniyalBaluwala/loft"
@@ -242,6 +278,7 @@ keeps in RAM. Chats are stored under `~/.loft`.
 loft serve --ollama qwen3-1.7b-base-f16 --ctx 4096 --port 11437
 python bench/bench.py loft_ollama        # and: python bench/bench.py stock
 python bench/make_charts.py              # charts + bench/results/summary.json
+python bench/followup.py retrieval --split test --budget 1536   # follow-up test; add --engine-kw '{"embed":"nomic-embed-text"}' for meaning search
 ```
 The sealed test sets and their SHA-256 hashes are in `bench/data/`. Raw per-question results are in `bench/results/`.
 

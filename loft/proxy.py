@@ -14,11 +14,13 @@ import urllib.request
 
 from .checker import Checker, features
 from .index import ChatIndex, PieceTokenizer
+from .loops import stop_loop
 
 
 class Backend:
-    def __init__(self, url, model, kind="ollama", ctx=4096, timeout=3600):
+    def __init__(self, url, model, kind="ollama", ctx=4096, timeout=3600, repeat_penalty=None):
         self.url, self.model, self.kind, self.ctx, self.timeout = url.rstrip("/"), model, kind, ctx, timeout
+        self.repeat_penalty = repeat_penalty
 
     def _post(self, path, body):
         req = urllib.request.Request(self.url + path, json.dumps(body).encode(), {"Content-Type": "application/json"})
@@ -34,7 +36,9 @@ class Backend:
                 break
             n += len(tok)
             kept.append(lp)
-        return text[:cut], top, min([math.exp(x) for x in kept] or [1.0])
+        text = text[:cut]
+        text = stop_loop(text) or text
+        return text, top, min([math.exp(x) for x in kept] or [1.0])
 
     def _stream_until(self, body, stop):
         """Ollama ignores `stop` in raw mode, so stream and hang up as soon as a stop string appears
@@ -47,16 +51,22 @@ class Backend:
                 if not line.strip():
                     continue
                 d = json.loads(line)
-                text += d.get("response", "")
+                piece = d.get("response", "")
+                text += piece
                 if any(x in text for x in stop) or d.get("done"):
                     break
+                if "\n" in piece or len(text) % 64 < len(piece):  # loop guard: stop a model that repeats itself
+                    cut = stop_loop(text)
+                    if cut is not None:
+                        return cut, [], []
         return text, [], []
 
     def _complete(self, prompt, max_tokens, stop, top_logprobs, temperature):
         if self.kind == "ollama":
             body = {"model": self.model, "prompt": prompt, "raw": True, "stream": False, "keep_alive": "30m",
                     "options": {"num_predict": max_tokens, "temperature": temperature, "top_k": 1 if not temperature else 40,
-                                "num_ctx": self.ctx, **({"stop": stop} if stop else {})}}
+                                "num_ctx": self.ctx, **({"stop": stop} if stop else {}),
+                                **({"repeat_penalty": self.repeat_penalty, "repeat_last_n": 256} if self.repeat_penalty else {})}}
             if top_logprobs:
                 body.update(logprobs=True, top_logprobs=min(top_logprobs, 20))
             if stop and not top_logprobs:
@@ -66,7 +76,7 @@ class Backend:
             top = [math.exp(x["logprob"]) for x in (lps[0].get("top_logprobs") or [])] if lps else []
             return r.get("response", ""), top, [(x.get("token", ""), x["logprob"]) for x in lps]
         body = {"model": self.model, "prompt": prompt, "max_tokens": max_tokens, "temperature": temperature,
-                **({"stop": stop} if stop else {})}
+                **({"stop": stop} if stop else {}), **({"repeat_penalty": self.repeat_penalty} if self.repeat_penalty else {})}
         if top_logprobs:
             body["logprobs"] = top_logprobs
         r = self._post("/v1/completions", body)
@@ -89,8 +99,11 @@ class Session:
 
 class ProxyLoft:
     def __init__(self, backend, tokenizer=None, store_root="~/.loft/text", sink=4, recent=28, budget=256, chunk=32,
-                 neighbours=True, checker=None, passthrough_tokens=0, vocab_size=150000):
+                 neighbours=True, checker=None, passthrough_tokens=0, vocab_size=150000, always_fetch=False,
+                 embed=None, context_tokens=0, context_weight=0.5, repeat_penalty=None):
         self.be = backend
+        if repeat_penalty:
+            backend.repeat_penalty = repeat_penalty
         if tokenizer:
             try:
                 from transformers import AutoTokenizer
@@ -108,6 +121,12 @@ class ProxyLoft:
         self.sink_n, self.recent_n, self.budget, self.chunk = sink, recent, budget, chunk
         self.neighbours, self.passthrough, self.vocab = neighbours, passthrough_tokens, vocab_size
         self.checker = checker or Checker.load()
+        self.always_fetch = always_fetch  # skip the checker: always bring back matching parts (chat mode)
+        self.context_tokens, self.context_weight = context_tokens, context_weight
+        self.embedder = None
+        if embed:
+            from .index import Embedder
+            self.embedder = Embedder(embed, backend.url if backend.kind == "ollama" else "http://127.0.0.1:11434")
         self.sessions = {}
         self.stats = {"bytes_written": 0, "bytes_read": 0}
 
@@ -123,7 +142,7 @@ class ProxyLoft:
         with open(p, "w") as f:  # the chat itself lives on the SSD; RAM keeps ids + index
             f.write(text)
         self.stats["bytes_written"] += len(text.encode())
-        s = Session(chat_id, text, list(ids), ChatIndex(ids, self.chunk, self.decode))
+        s = Session(chat_id, text, list(ids), ChatIndex(ids, self.chunk, self.decode, self.embedder))
         self.sessions[chat_id] = s
         return s, {"ingest_s": time.perf_counter() - t0, "tokens": len(ids)}
 
@@ -131,7 +150,7 @@ class ProxyLoft:
         s = self.sessions[chat_id]
         s.ids += list(new_ids)
         s.text += text
-        s.index = ChatIndex(s.ids, self.chunk, self.decode)
+        s.index.extend(new_ids)
         with open(os.path.join(self.root, f"{chat_id}.txt"), "a") as f:
             f.write(text)
         return s
@@ -145,7 +164,16 @@ class ProxyLoft:
     def resident_bytes(self, s):
         return {"index": s.index.bytes_in_ram()}
 
-    def answer(self, chat_id, q_ids, max_new=64, stop=None, temperature=0.0):
+    def query(self, s, q_text, context=None):
+        """What to search the chat for: the question, plus (at a lower weight) the turn just before it,
+        so a vague follow-up ("what was their name again?") still finds what the previous turn was about.
+        context: that turn's text; None = the last `context_tokens` tokens of the chat (0 = off: right for
+        one-off questions, where the end of the chat is unrelated and would only take retrieval space)."""
+        if context is None:
+            context = self.decode(s.ids[-self.context_tokens:]) if self.context_tokens else ""
+        return [(q_text, 1.0)] + ([(context, self.context_weight)] if context and context.strip() else [])
+
+    def answer(self, chat_id, q_ids, max_new=64, stop=None, temperature=0.0, context=None):
         s = self.sessions[chat_id]
         t0 = time.perf_counter()
         q_text = self.decode(q_ids)
@@ -158,18 +186,20 @@ class ProxyLoft:
         exclude = set(range(rs // self.chunk, s.index.n_chunks))
         head, tail = self.decode(s.ids[:self.sink_n]), self.decode(s.ids[rs:])
         cheap_prompt = head + tail + q_text
-        _, top, _ = self.be.complete(cheap_prompt, 1, stop, top_logprobs=32)
-        f = features(s.index, q_ids, top, self.vocab, exclude)
+        top, f = [], None
+        if not self.always_fetch:
+            _, top, _ = self.be.complete(cheap_prompt, 1, stop, top_logprobs=32)
+            f = features(s.index, q_ids, top, self.vocab, exclude)
         if top and not self.checker.fetch(f):
             text, _, conf = self.be.complete(cheap_prompt, max_new, stop, temperature=temperature)
             info = {"mode": "cheap", "prompt_tokens": self.sink_n + s.n - rs + len(q_ids)}
         else:  # fetch (also when the server gives no logprobs: always fetch)
-            pick = s.index.pick(q_text, exclude, self.budget, self.neighbours)
+            pick = s.index.pick(self.query(s, q_text, context), exclude, self.budget, self.neighbours)
             body = []
             for c in pick:
                 body += s.ids[max(c * self.chunk, self.sink_n):min((c + 1) * self.chunk, rs)]
             prompt = head + self.decode(body) + tail + q_text
             text, _, conf = self.be.complete(prompt, max_new, stop, temperature=temperature)
             info = {"mode": "fetch", "chunks": len(pick), "prompt_tokens": self.sink_n + len(body) + s.n - rs + len(q_ids)}
-        info.update(p_fetch=self.checker.p_fetch(f), latency_s=time.perf_counter() - t0, conf=conf)
+        info.update(p_fetch=self.checker.p_fetch(f) if f else None, latency_s=time.perf_counter() - t0, conf=conf)
         return text.strip(), info

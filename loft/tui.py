@@ -99,6 +99,13 @@ class ChatUI:
         t.append("  (local)\n" if self.url else "  (native)\n", style=DIM)
         t.append("memory  ", style=DIM)
         t.append(f"{os.path.expanduser(self.a.store)}\n", style="")
+        t.append("search  ", style=DIM)
+        em = getattr(self.a, "embed_model", None)
+        if em:
+            t.append(f"words + meaning ({em})\n", style="")
+        else:
+            t.append("words only", style="")
+            t.append("  (for search by meaning: ollama pull nomic-embed-text)\n", style=DIM)
         t.append("\n/load a file · /stats · /compare · /help · Ctrl+D to quit", style=DIM)
         self.con.print(Panel(t, border_style=AQUA, padding=(1, 2)))
 
